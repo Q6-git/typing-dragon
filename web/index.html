@@ -166,6 +166,7 @@ button:disabled{cursor:default}:focus-visible{outline:4px solid var(--hot);outli
 #kb .w{flex:0 1 92px;font-size:15px}#kb .sp{flex:0 1 330px}
 #kb .bump::after{content:"";position:absolute;left:35%;right:35%;bottom:4px;height:3px;background:#12304a;border-radius:2px}
 #kb .hit{background:var(--hot)!important;color:#fff;box-shadow:0 0 0 4px var(--ink);z-index:1}
+#kb .gone{color:transparent!important;text-shadow:none!important;background:linear-gradient(#241c25,#161117)!important;box-shadow:none!important}#kb .gone.hit{color:#fff!important}.ttr{position:relative;width:100%;text-align:center}#knc{position:absolute;right:16px;top:50%;translate:0 -50%;font:18px "Do Hyeon",sans-serif;color:var(--soft)}#knc[hidden]{display:none}#knc.pop{color:#ffe27a;animation:knp .45s cubic-bezier(.2,1.6,.4,1)}@keyframes knp{from{scale:1.7}}@media(max-width:760px){#knc{position:static;translate:none;display:block;text-align:center}}
 #kb.off button{background:var(--line)!important;color:transparent;box-shadow:none}
 #tip{display:flex;align-items:center;justify-content:center;padding:0 12px 6px;font-size:20px;min-height:36px;text-align:center}
 #kb{position:relative}#play.hand #kb{padding-bottom:clamp(44px,8vh,64px)}
@@ -180,7 +181,7 @@ button:disabled{cursor:default}:focus-visible{outline:4px solid var(--hot);outli
 <svg id="chest" viewBox="0 0 100 80" aria-hidden="true"><path d="M8 36q0-30 42-30t42 30z" fill="#b4632c"/><path d="M8 36h84v38H8z" fill="#8f4a1e"/><path d="M8 32h84v9H8zM44 32h12v20H44z" fill="#ffd23f"/><path d="M20 10q-6 10-6 24v40h8V34q0-16 4-26zM80 10q6 10 6 24v40h-8V34q0-16-4-26z" fill="#ffd23f"/></svg>
 <div id="gho" aria-hidden="true"></div><div id="fly"></div><div id="combo" class="jua"></div><div id="mons"></div><div id="hud"><span id="hp"></span><span id="wv" class="jua"></span></div><button id="br">불꽃 브레스</button><div id="chat"><div id="msgs" role="log"></div><div id="tm"><i></i></div><div id="opts" class="jua"></div><div id="say" class="jua"></div></div><div id="big" class="jua" role="status"></div><div id="cards" hidden></div><button id="pz" hidden>잠깐 멈췄어요. 눌러서 계속하기</button></div>
 <div id="ask"><div id="word" class="jua"></div><div id="en"></div><p id="tl" class="jua" hidden aria-live="polite"></p></div>
-<div id="tip" class="jua"><span id="tt"></span></div>
+<div id="tip" class="jua"><div class="ttr"><span id="tt"></span><span id="knc" role="status" hidden></span></div></div>
 <div id="kb"></div>
 </main>
 
@@ -324,10 +325,10 @@ const L=s=>s.split(',').map(x=>x.trim().split('='));
 const ST=[
 {n:'왼손 둥지',d:'ㅁ ㄴ ㅇ ㄹ',l:'ㅁㄴㅇㄹ',k:24},
 {n:'오른손 둥지',d:'ㅓ ㅏ ㅣ',l:'ㅓㅏㅣ',k:24},
-{n:'두 손 다리',d:'첫 낱말 만들기',l:'ㅁㄴㅇㄹㅓㅏㅣ',k:8,m:9,w:L('나이=age,머리=head,나라=country,이마=forehead,아이=child,어머니=mother,너=you,나=I / me,미리=in advance,언니=older sister,만남=meeting,엄마=mom,일=work,말=horse / word,날=day,안=inside,알=egg,이=tooth,만=ten thousand,이미=already,아마=maybe,얼마=how much,얼마나=how much,미안=sorry,만일=if,아니=no,어린이=children,인어=mermaid,멀리=far away,남=others')},
-{n:'호랑이 언덕',d:'ㅎ ㅗ',l:'ㅎㅗ',k:10,m:8,w:L('하나=one,오이=cucumber,허리=waist,하마=hippo,오리=duck,이모=aunt,몸=body,놀이=play,노랑=yellow,호랑이=tiger,어항=fishbowl,할머니=grandmother,화=anger,모임=gathering,홀로=alone,한=one,항아리=jar,할인=discount,회화=conversation,농민=farmer,노인=elderly person,화난=angry,만화=comic book,온몸=whole body,말놀이=word game,왼=left,놀람=surprise')},
-{n:'윗바람 왼쪽',d:'ㅂ ㅈ ㄷ ㄱ ㅅ',l:'ㅂㅈㄷㄱㅅ',k:12,m:8,w:L('바지=pants,사자=lion,거미=spider,다리=leg / bridge,지도=map,모자=hat,소리=sound,고기=meat,가방=bag,장난감=toy,사다리=ladder,바다=sea,도시=city,가족=family,아버지=father,할아버지=grandfather,시간=time,시장=market,가지=eggplant / branch,나비=butterfly,아기=baby,강아지=puppy,소=cow,곰=bear,사람=person,사랑=love,사진=photo,길=road,집=house,방=room,밥=rice / meal,감자=potato,사과=apple,간식=snack,손=hand,발=foot,입=mouth,비=rain,강=river,산=mountain,봄=spring,밤=night / chestnut,기자=reporter,소방관=firefighter,직업=job,기억=memory,도로=road,조각=piece,종이=paper,조심=caution,자리=seat,감사=thanks,성공=success,도장=stamp,건강=health,자신=oneself,정답=correct answer,장소=place,방송=broadcast,시작=start,소식=news')},
-{n:'윗바람 오른쪽',d:'ㅛ ㅕ ㅑ ㅐ ㅔ',l:'ㅛㅕㅑㅐㅔ',k:12,m:8,w:L('개미=ant,세모=triangle,노래=song,모래=sand,베개=pillow,요리=cooking,여기=here,새=bird,가게=store,이야기=story,별=star,병아리=chick,교실=classroom,학교=school,형=older brother,여자=woman,남자=man,여행=travel,영어=English,영화=movie,경기=match / game,연기=smoke / acting,역사=history,명령=order,방향=direction,약=medicine,양=sheep,고양이=cat,향기=scent,상자=box,색=color,생각=thought,생일=birthday,배=ship / pear,해=sun,내일=tomorrow,재미=fun,냄새=smell,대회=contest,세상=world,제목=title,네모=square,어제=yesterday,경제=economy,용=dragon,비용=cost,내용=contents,학생=student,해결=solution,결과=result,경험=experience,생명=life,안경=glasses,저녁=evening,연결=connection')},
+{n:'두 손 다리',d:'첫 낱말 만들기',l:'ㅁㄴㅇㄹㅓㅏㅣ',k:8,m:9,w:L('나이=age,머리=head,나라=country,이마=forehead,아이=child,어머니=mother,너=you,나=I / me,미리=in advance,언니=older sister,만남=meeting,엄마=mom,일=work,말=horse / word,날=day,안=inside,알=egg,이=tooth,만=ten thousand,이미=already,아마=maybe,얼마=how much,얼마나=how much,미안=sorry,만일=if,아니=no,어린이=children,인어=mermaid,멀리=far away,남=others,알림=notice,머리말=preface,어미=mother animal,난리=fuss,멀미=motion sickness,이민=immigration,미라=mummy,알람=alarm,마리=counter for animals,어림=estimate,이런=like this,일일이=one by one,안마=massage,너머=beyond,널리=widely,난민=refugee,어머나=oh my,머나먼=faraway,이리=this way,라마=llama,언어=language,어린=young')},
+{n:'호랑이 언덕',d:'ㅎ ㅗ',l:'ㅎㅗ',k:10,m:8,w:L('하나=one,오이=cucumber,허리=waist,하마=hippo,오리=duck,이모=aunt,몸=body,놀이=play,노랑=yellow,호랑이=tiger,어항=fishbowl,할머니=grandmother,화=anger,모임=gathering,홀로=alone,한=one,항아리=jar,할인=discount,회화=conversation,농민=farmer,노인=elderly person,화난=angry,만화=comic book,온몸=whole body,말놀이=word game,왼=left,놀람=surprise,온라인=online,로마=Rome,오로라=aurora,호미=hand hoe,미로=maze,화로=brazier,환호=cheer,올림=rounding up,외모=looks,항로=route,모이=bird feed,논=rice paddy,힘=strength,난로=stove,회오리=whirlwind,어린이날=Children\'s Day,하노이=Hanoi,환한=bright,왕=king,몰라=I don\'t know,혼란=confusion,오리알=duck egg,하나하나=each one')},
+{n:'윗바람 왼쪽',d:'ㅂ ㅈ ㄷ ㄱ ㅅ',l:'ㅂㅈㄷㄱㅅ',k:12,m:8,w:L('바지=pants,사자=lion,거미=spider,다리=leg / bridge,지도=map,모자=hat,소리=sound,고기=meat,가방=bag,장난감=toy,사다리=ladder,바다=sea,도시=city,가족=family,아버지=father,할아버지=grandfather,시간=time,시장=market,가지=eggplant / branch,나비=butterfly,아기=baby,강아지=puppy,소=cow,곰=bear,사람=person,사랑=love,사진=photo,길=road,집=house,방=room,밥=rice / meal,감자=potato,사과=apple,간식=snack,손=hand,발=foot,입=mouth,비=rain,강=river,산=mountain,봄=spring,밤=night / chestnut,기자=reporter,소방관=firefighter,직업=job,기억=memory,도로=road,조각=piece,종이=paper,조심=caution,자리=seat,감사=thanks,성공=success,도장=stamp,건강=health,자신=oneself,정답=correct answer,장소=place,방송=broadcast,시작=start,소식=news,거리=street,고장=breakdown,공기=air,공장=factory,나머지=remainder,동전=coin,동화=fairy tale,로봇=robot,마지막=last,만족=satisfaction,목소리=voice,박사=doctor (PhD),방법=method,비밀=secret,사막=desert,상상=imagination,상장=award,소나기=sudden shower,속담=proverb,신발=shoes,실망=disappointment,오징어=squid,인사=greeting,자랑=pride,작가=writer,잠자리=dragonfly,정리=tidying up,조사=survey,한복=hanbok,화성=Mars,회사=company,보석=jewel')},
+{n:'윗바람 오른쪽',d:'ㅛ ㅕ ㅑ ㅐ ㅔ',l:'ㅛㅕㅑㅐㅔ',k:12,m:8,w:L('개미=ant,세모=triangle,노래=song,모래=sand,베개=pillow,요리=cooking,여기=here,새=bird,가게=store,이야기=story,별=star,병아리=chick,교실=classroom,학교=school,형=older brother,여자=woman,남자=man,여행=travel,영어=English,영화=movie,경기=match / game,연기=smoke / acting,역사=history,명령=order,방향=direction,약=medicine,양=sheep,고양이=cat,향기=scent,상자=box,색=color,생각=thought,생일=birthday,배=ship / pear,해=sun,내일=tomorrow,재미=fun,냄새=smell,대회=contest,세상=world,제목=title,네모=square,어제=yesterday,경제=economy,용=dragon,비용=cost,내용=contents,학생=student,해결=solution,결과=result,경험=experience,생명=life,안경=glasses,저녁=evening,연결=connection,결정=decision,고래=whale,공격=attack,냉장고=refrigerator,대장=captain,대화=dialogue,매미=cicada,모양=shape,반대=opposite,배경=background,변화=change,비행=flight,소개=introduction,야영=camping out,양말=socks,여왕=queen,열매=fruit,열쇠=key (lock),용감=bravery,인형=doll,전쟁=war,제비=swallow (bird),조개=clam,해적=pirate,해변=beach,행동=behavior,행복=happiness,효도=caring for parents')},
 {n:'아래 골짜기',d:'ㅋ ㅌ ㅊ ㅍ ㅠ ㅜ ㅡ',l:'ㅋㅌㅊㅍㅠㅜㅡ',k:14,m:8,w:L('우유=milk,포도=grape,치즈=cheese,기차=train,토마토=tomato,나무=tree,피자=pizza,버스=bus,파도=wave,휴지=tissue,친구=friend,하늘=sky,축구=soccer,코=nose,유리=glass,이유=reason,규칙=rule,자유=freedom,유명=fame,휴가=vacation,석유=oil,근육=muscle,뉴스=news,컴퓨터=computer,교육=education,비율=ratio,칼=knife,크기=size,카드=card,콩=bean,코트=coat,케이크=cake,캠핑=camping,키=height / key,스키=ski,트럭=truck,텔레비전=television,태권도=taekwondo,통=barrel,탑=tower,호텔=hotel,통일=unification,편지=letter,표=ticket,풀=grass / glue,팔=arm,평화=peace,포장=wrapping,춤=dance,책=book,청소=cleaning,축하=congratulations,추억=memories,여름=summer,가을=autumn,겨울=winter,아침=morning,저울=scale,구름=cloud,눈=eye / snow,물=water,불=fire,동물=animal,문=door,경찰=police,마을=village,음식=food,운동=exercise,수영=swimming,문화=culture,부모=parents,주말=weekend,전화=telephone,야구=baseball,두부=tofu,수박=watermelon,자동차=car,비행기=airplane,교통=traffic,침대=bed,약국=pharmacy,우산=umbrella,은행=bank,농구=basketball,야채=vegetable,샤워=shower,향수=perfume,태풍=typhoon')},
 {n:'쌍둥이 섬',d:'Shift와 함께 ㄲ ㄸ ㅃ ㅆ ㅉ',l:'ㄲㄸㅃㅆㅉㅖㅒ',k:10,m:8,w:L('토끼=rabbit,코끼리=elephant,꼬리=tail,딸기=strawberry,빵=bread,뿌리=root,쓰레기=trash,씨앗=seed,찌개=stew,짜장면=black bean noodles,시계=clock,계단=stairs,꿀벌=honeybee,딸=daughter,땅=land,땀=sweat,땅콩=peanut,떡=rice cake,떡볶이=spicy rice cakes,뚜껑=lid,뜻=meaning,때=time,또=again,똑똑하다=to be smart,따뜻하다=to be warm,뼈=bone,뿔=horn,빨강=red,빨래=laundry,아빠=dad,오빠=older brother,예쁘다=to be pretty,기쁘다=to be glad,바쁘다=to be busy,빠르다=to be fast,나쁘다=to be bad,쪽지=note,짝꿍=seatmate,짝=pair,팔찌=bracelet,가짜=fake,진짜=real,날짜=date,공짜=free of charge,싸움=fight,쌀=rice,쓰다=to write,쌍둥이=twins,꽃=flower,꿈=dream,꿀=honey,끝=end,까만색=black,깨끗하다=to be clean,꼭=surely,어깨=shoulder,토끼풀=clover,함께=together,예의=manners,예술=art,계획=plan,계산=calculation,세계=world,계절=season,기계=machine,관계=relationship,얘기=talk')},
 {n:'학교 섬',d:'초등학교 필수 낱말',m:10,w:L('과학=science,수학=math,책상=desk,의자=chair,지우개=eraser,연필=pencil,선생님=teacher,교과서=textbook,도서관=library,운동장=playground,숙제=homework,칠판=blackboard,질문=question,대답=answer,방학=vacation,그림=picture,학년=school grade,반장=class leader,국어=Korean language,사회=society,음악=music,미술=art class,체육=physical education,시험=test,점수=score,공부=study,발표=presentation,수업=lesson,교장=principal,급식=school lunch,복도=hallway,공책=notebook,가위=scissors,색종이=colored paper,사전=dictionary,글자=letter,문장=sentence,낱말=word,일기=diary,독서=reading,소풍=picnic,졸업=graduation,입학=entering school,협동=cooperation,친절=kindness,정직=honesty,용기=courage,노력=effort,목표=goal,칭찬=praise,안전=safety,신호등=traffic light,소방서=fire station,우체국=post office,박물관=museum,시청=city hall,이웃=neighbor,나눗셈=division,곱셈=multiplication,덧셈=addition,뺄셈=subtraction,분수=fraction,삼각형=triangle (shape),토론=discussion,주장=claim,설명=explanation')},
@@ -378,7 +379,7 @@ const star=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2
 const stars=n=>`<span class="stars" role="img" aria-label="별 ${n}개">${[1,2,3].map(i=>star(i<=n)).join('')}</span>`;
 
 /* ---------- 저장 ---------- */
-const SK='dragon-typing-1', NEW=()=>({v:1,name:'',xp:0,coins:0,best:{},own:[],on:[],days:[],log:[],miss:{},hit:{},sound:true,kb:true,hand:true,box:{},ms:{},rc:{},day:{},fr:{},shy:{},pt:-1,df:1,seen:0,rk:0,mr:0,pn:'',qs:{},qf:{},ef:0,eg:{},egp:[],tu:{},bk:0,md:{},ct:null,bg:{},fxd:'',bs:{},fd:{},aff:0,sp:0,at:0,lf:1,past:[],wk:{},wo:[],hs:{},net:{}});
+const SK='dragon-typing-1', NEW=()=>({v:1,name:'',xp:0,coins:0,best:{},own:[],on:[],days:[],log:[],miss:{},hit:{},sound:true,kb:true,hand:true,box:{},ms:{},rc:{},day:{},fr:{},shy:{},pt:-1,df:1,seen:0,rk:0,mr:0,pn:'',qs:{},qf:{},ef:0,eg:{},egp:[],tu:{},bk:0,md:{},ct:null,bg:{},fxd:'',bs:{},fd:{},aff:0,sp:0,at:0,lf:1,past:[],wk:{},wo:[],hs:{},net:{},kn:{}});
 let S=NEW(),run=null,pid='kid',PF=[{id:'kid',n:'나'}],PS={};
 // 로그인 없이 누구나 할 수 있게, 기록은 이 브라우저에만 저장한다
 const PK='dragon-typing-people',lk=id=>SK+'-'+id;
@@ -413,8 +414,10 @@ function level(xp){let l=1;while(xp>=need(l)){xp-=need(l);l++}return{l,xp,need:n
 // 용의 키(cm): 판마다 조금씩 자란다
 const CM=[[1,18],[2,30],[5,75],[9,170],[14,320],[20,650],[40,1500]],tall=xp=>{const v=level(xp),l=v.l+v.xp/v.need;for(let i=1;i<CM.length;i++)if(l<CM[i][0]){const a=CM[i-1],b=CM[i];return Math.round(a[1]+(b[1]-a[1])*(l-a[0])/(b[0]-a[0]))}return 1500};
 /* ---------- 환생: 한글 3생, 영어 3생. 생마다 연습하는 방법이 달라진다. [용, 연습, 자판, 비늘, 공적 배율] ---------- */
-const LIFE=[['황금용','한글 낱말','자판 보면서','gold',1],['번개용','한글 낱말','자판 가리고','storm',2],['용암용','한글 문장','자판 가리고','magma',4],['얼음용','영어 자리와 쉬운 단어','자판 보면서','',5],['그림자용','영어 필수 단어','자판 가리고','',6],['천룡','영어 문장','자판 가리고','sky',8]],LMAX=2,RMD=4,RG=[9,12,19,9,12,19],rrk=()=>RG[S.lf-1];
+const LIFE=[['황금용','한글 낱말','자판 보면서','gold',1],['번개용','한글 낱말','외운 글자부터 가리기','storm',2],['용암용','한글 문장','자판 가리고','magma',4],['얼음용','영어 자리와 쉬운 단어','자판 보면서','',5],['그림자용','영어 필수 단어','자판 가리고','',6],['천룡','영어 문장','자판 가리고','sky',8]],LMAX=2,RMD=4,RG=[9,12,19,9,12,19],rrk=()=>RG[S.lf-1];
 const blind=()=>S.lf==2,gain=n=>Math.round(n*LIFE[S.lf-1][4]),mrk=()=>Math.max(S.rk,...S.past.map(p=>p.rk||0)),meds=()=>ST.filter((_,i)=>md(i).s).length,canRe=()=>S.lf<LMAX&&S.rk>=rrk()&&meds()>=RMD,MK=()=>blind()?'g':'s',MN=()=>blind()?'금 휘장':'은 휘장';
+// 별 3개, 별 2개 기준. 2생은 자판이 사라져 가므로 낮다
+const s3=i=>blind()?i<4?92:i<8?90:88:96,s2=i=>blind()?s3(i)-6:90;
 const silver=i=>!blind()&&!!md(i).s||S.past.some(p=>p.s?.includes(i)),golden=i=>!!md(i).g||blind()&&!!md(i).s||S.past.some(p=>p.g?.includes(i)),skin=on=>on.find(x=>HUE[x]&&x!='red')||'';
 const BRN=()=>skin(S.on)=='storm'?'번개 브레스':allG()?'황금 브레스':'불꽃 브레스';
 const metre=c=>c<100?c+'cm':(c/100).toFixed(2)+'m',grew=(a,b)=>tall(b)>tall(a)?`<p class="grew">용이 자랐어요! ${metre(tall(a))} → ${metre(tall(b))}</p>`:'';
@@ -464,20 +467,20 @@ function plan(cur){const G=[],T=TOD(),d=due().length,o=S.best[cur],isle=quest(cu
 // 날짜별 기록이 생기기 전에 한 연습은 지난 판 기록에서 채운다
 function oldHist(){if(Object.keys(S.hs).length||!S.log.length)return;const o={};for(const x of S.log){if(!x.d)continue;const h=o[x.d]=o[x.d]||{n:0,p:0,a:0,t:0,s:0};h.n++;if(x.a>=50)h.p++;h.a+=x.a;h.t+=x.t;if(x.a>=96&&x.i>=0&&!x.r)h.s++}S.hs=Object.fromEntries(Object.entries(o).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x[0])).sort((x,y)=>x[0]<y[0]?-1:1).slice(-28))}
 function lives(){const P=[0,1,2,'k',3,4,5,'e'],im=i=>!window.G3?'':i<S.lf?G3.dragonImg(5,i==S.lf-1&&i?[LIFE[i][3]]:S.past[i]?.on||[LIFE[i][3]]):G3.dragonImg(5,LIFE[i][3]?[LIFE[i][3]]:[],'hid');
-  $('lft').textContent=S.lf<LMAX?'소위가 되고 은 휘장 4개를 모으면 새로운 용으로 다시 태어날 수 있어요. 졸업장 두 장을 모으면 진짜 타자 용사!':`지금은 ${S.lf}생이에요. 공적을 ${LIFE[S.lf-1][4]}배로 받고, ${RK[top_()]}까지는 시험 없이 진급해요. 처음 가는 계급만 시험을 봐요.`;
+  $('lft').textContent=S.lf<LMAX?'소위가 되고 은 휘장 4개를 모으면 새로운 용으로 다시 태어날 수 있어요. 졸업장 두 장을 모으면 진짜 타자 용사!':`지금은 ${S.lf}생이에요. ${blind()?`자판에서 외운 글자는 ${knN()}/${JM().length}. `:''}공적을 ${LIFE[S.lf-1][4]}배로 받고, ${RK[top_()]}까지는 시험 없이 진급해요. 처음 가는 계급만 시험을 봐요.`;
   $('lfs').innerHTML=P.map(i=>{if(typeof i=='string')return`<li class="dip"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="3" y="4" width="58" height="38" rx="3" fill="#3a2f3a" stroke="#6a5866" stroke-width="2"/><path d="M14 15h36M18 23h28M22 31h14" stroke="#7d6a78" stroke-width="3"/><circle cx="48" cy="34" r="7" fill="#6a5866"/></svg><b>${i=='k'?'한글':'영어'} 졸업장</b></li>`;const L=LIFE[i],s=i<S.lf-1?'done':i==S.lf-1?'on':'';return`<li class="${s}">${im(i)}<b>${i+1}생 ${i<=S.lf?L[0]:'???'}</b><small>${L[1]}<br>${L[2]}</small><em>목표 ${i==5?'지구총사령관':RK[RG[i]]}</em>${s?`<i>${s=='on'?'지금':'완료'}</i>`:''}</li>`}).join('');
   const m=meds(),bar=(n,a,b,t)=>`<div class="h"><span>${n}</span><div class="bar"><i style="width:${Math.min(1,a/b)*100}%"></i></div><span>${t}</span></div>`;
   $('lfg').innerHTML=`<h3>${S.lf+1}생으로 가려면</h3>${bar(RK[rrk()]+' 진급',S.rk,rrk(),S.rk>=rrk()?'완료':'지금 '+RK[S.rk])}${bar(MN(),m,RMD,`${Math.min(m,RMD)}/${RMD}`)}${S.lf<LMAX?`<button id="reb" class="${canRe()?'go':''}" ${canRe()?'':'disabled'}>${canRe()?`${S.lf+1}생으로 환생하기`:'아직 환생할 수 없어요'}</button>`:`<p>${S.lf+1}생 ${LIFE[S.lf][0]}은 아직 알 속에서 자고 있어요. 곧 만나요!</p>`}`;if($('reb'))$('reb').onclick=reborn}
 // 환생: 계급, 공적, 용, 섬은 처음부터. 뱃지, 꾸미기, 코인, 기지, 약한 글자 기록은 그대로
 function reborn(){if(!canRe())return;const n=S.lf+1,L=LIFE[S.lf],pic=(e,on,c)=>window.G3?G3.dragonImg(e,on,c):'';
-  ask(`<h2>${n}생으로 환생할까요?</h2><div class="up"><div>${pic(evo(level(S.xp).l),S.on,'pet')}<span>${esc(nm())}</span></div><b>→</b><div class="new">${pic(0,[L[3]],'pet')}<span>${L[0]}의 알</span></div></div><div class="rb2"><div><h3>처음부터 다시</h3><p>계급과 공적<br>용의 레벨<br>섬의 별과 휘장</p></div><div><h3>그대로 가져가기</h3><p>코인과 우리 기지<br>꾸미기와 뱃지<br>${esc(nm())} (전시관에서 만나요)</p></div></div><p class="jua" style="font-size:20px">${n}생은 <b>자판을 가리고</b> 쳐요. 대신 공적을 <b>${L[4]}배</b>로 받고, <b>${RK[S.rk]}</b>까지는 시험 없이 바로 진급해요!</p><p id="rbm" role="status" style="color:var(--sun)"></p>`,[['아직 안 할래요',null,1],['환생하기',null]]);
+  ask(`<h2>${n}생으로 환생할까요?</h2><div class="up"><div>${pic(evo(level(S.xp).l),S.on,'pet')}<span>${esc(nm())}</span></div><b>→</b><div class="new">${pic(0,[L[3]],'pet')}<span>${L[0]}의 알</span></div></div><div class="rb2"><div><h3>처음부터 다시</h3><p>계급과 공적<br>용의 레벨<br>섬의 별과 휘장</p></div><div><h3>그대로 가져가기</h3><p>코인과 우리 기지<br>꾸미기와 뱃지<br>${esc(nm())} (전시관에서 만나요)</p></div></div><p class="jua" style="font-size:20px">${n}생에서는 <b>외운 글자가 자판에서 하나씩 사라져요.</b> 대신 공적을 <b>${L[4]}배</b>로 받고, <b>${RK[S.rk]}</b>까지는 시험 없이 바로 진급해요!</p><p id="rbm" role="status" style="color:var(--sun)"></p>`,[['아직 안 할래요',null,1],['환생하기',null]]);
   const b=D.querySelectorAll('[data-b]')[1];b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='정말 환생하기';$('rbm').textContent='한번 환생하면 되돌릴 수 없어요. 준비됐으면 한 번 더 눌러요.';return}rebirthGo()}}
 function rebirthGo(){const o=S,n=o.lf+1,L=LIFE[o.lf],e=evo(level(o.xp).l),old=esc(nm()),N=NEW();
   const p={lf:o.lf,name:o.name,rk:o.rk,xp:o.xp,e,on:o.on.filter(x=>x[0]!='x'),s:ST.map((_,i)=>i).filter(i=>md(i).s),g:ST.map((_,i)=>i).filter(i=>md(i).g),d:today(),days:o.days.length};
   S={...o,lf:n,past:[...o.past,p]};for(const k of['name','rk','mr','ef','best','qs','qf','md','rc','fr','shy','df','day'])S[k]=N[k];
   S.xp=1;S.mg=1;S.kb=false;S.warm={};S.own=[...new Set([...S.own,L[3]])];S.on=[...S.on.filter(x=>x[0]=='x'),L[3]];save();tab='go';D.close();home();scrollTo(0,0);
   fanfare(1);setTimeout(()=>[262,392,523,784,1047,1568].forEach((f,i)=>beep(f,.35,i*.14,'triangle',.07)),1300);
-  ask(`<div class="wow">${Array.from({length:26},(_,k)=>`<i class="cf" style="--x:${(k*37)%100};--d:${(k*53)%90/100}s;--c:${['#38d4ff','#ffd23a','#ffffff','#1f7fe8'][k%4]};--r:${(k*71)%360}deg"></i>`).join('')}<h2>${n}생이 시작됐다!</h2>${window.G3?G3.dragonImg(0,[L[3]],'pet'):''}<p class="jua" style="font-size:21px">${old}의 힘이 ${L[0]}의 알로 이어졌어요.</p></div><p><b>${n}생의 규칙</b><br>화면 자판이 가려져 있어요. 손가락 자리를 떠올리며 쳐요.<br>같은 글자를 두 번 틀리면 그 자리만 잠깐 보여 줘요.<br>자판을 보면서 치면 별은 2개까지예요.<br>공적은 ${L[4]}배! ${RK[o.rk]}까지는 시험 없이 진급하고, 처음 가는 계급만 시험을 봐요.</p>`,[['시작하기',null,1]])}
+  ask(`<div class="wow">${Array.from({length:26},(_,k)=>`<i class="cf" style="--x:${(k*37)%100};--d:${(k*53)%90/100}s;--c:${['#38d4ff','#ffd23a','#ffffff','#1f7fe8'][k%4]};--r:${(k*71)%360}deg"></i>`).join('')}<h2>${n}생이 시작됐다!</h2>${window.G3?G3.dragonImg(0,[L[3]],'pet'):''}<p class="jua" style="font-size:21px">${old}의 힘이 ${L[0]}의 알로 이어졌어요.</p></div><p><b>${n}생의 규칙</b><br>잘 치는 글자는 자판에서 사라져요. 33글자를 모두 외워 봐요!<br>외운 글자를 두 번 이어서 틀리면 다시 보여 줘요.<br>자판을 다 보면서 치면 별은 2개까지예요.<br>공적은 ${L[4]}배! ${RK[o.rk]}까지는 시험 없이 진급하고, 처음 가는 계급만 시험을 봐요.</p>`,[['시작하기',null,1]])}
 // 날짜별 판 수, 정확도, 타수, 별 3개. 4주 치만 둔다
 function hist(a,t,st){const h={n:0,p:0,a:0,t:0,s:0,...S.hs[today()]};h.n++;if(a>=50)h.p++;h.a+=a;h.t+=t;if(st>2)h.s++;const e=Object.entries({...S.hs,[today()]:h}).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x[0])).sort((x,y)=>x[0]<y[0]?-1:1).slice(-28);S.hs=Object.fromEntries(e)}
 /* ---------- 랭킹: 참여하겠다고 한 사람만 별명과 연습 기록을 올린다. 온라인 설정이 없으면 탭이 숨는다 ---------- */
@@ -527,7 +530,7 @@ function home(){
   const br=(n,a,m)=>`<div><span>${n}</span><div class="bar"><i style="width:${a/m*100}%"></i></div><span>${a}/${m}</span></div>`;$('tot').innerHTML=br('섬의 별',ST.reduce((n,_,i)=>n+(S.best[i]?.s||0),0),36)+br('휘장',ST.reduce((n,_,i)=>n+(silver(i)?1:0)+(golden(i)?1:0),0),24)+br('뱃지',BG.filter(b=>S.bg[b[0]]).length,bgs().length)+br('황금 알',Object.keys(S.eg).length,12)+br('계급',S.rk+1,20)+br('우리 기지',bsum(),40)}
   look();window.G3?.home(document.querySelector('.hero'),cur,e,S.on);
   $('map').innerHTML=ST.map((s,i)=>{const o=S.best[i],op=open(i),bs=got(i+12);const th=(window.THEMES||[])[i]||[];return`<div class="is" style="--a:${th[1]};--b:${th[2]};--g:${th[5]}"><button data-i="${i}" class="${i==cur?'now':''} ${md(i).g||blind()&&md(i).s?'mg':md(i).s?'ms_g':''}" ${op?'':'disabled'}><span class="ms">${mon(i+12,{bad:!bs,hide:!op})}</span><span>${s.n}<br><small>${s.d}</small></span>${!op?'<small>잠겨 있어요</small>':quest(i)<3?`<span class="qs">${QN.map((n,k)=>`<i class="${k<quest(i)?'d':k==quest(i)?'n':''}">${n}</i>`).join('')}</span>`:`<span class="mrow">${stars(o?.s||0)}${md(i).g?medalSvg('g'):md(i).s?medalSvg(MK()):''}</span>${md(i).g||blind()&&md(i).s?'':md(i).s?'<small>금 휘장: 자판 가리고 별 3개</small>':dots(md(i).n)}`}${op&&!S.eg[i]?'<span class="qs"><i class="g">황금 알 있음</i></span>':''}</button>${op?`<div class="two"><button class="rc" data-p="${i}">연습</button>${canGold(i)?`<button class="rc gt" data-g="${i}">금 도전</button>`:canRace(i)?`<button class="rc" data-r="${i}">경주 ${aim(i)}타</button>`:''}</div>`:''}</div>`}).join('');
-  $('mapd').innerHTML='섬마다 구출, 비행, 대장전 임무가 있어요. 셋을 마치면 다음 섬이 열려요. 어려우면 통과 기준이 조금씩 쉬워져요. 별 둘이면 속도 경주도 열려요. '+(blind()?`자판을 안 보고 <b>별 3개를 7번</b> 따면 금 휘장(공적 ${gain(100)})이에요. 7번은 하루에 세 번까지 세고, 처음 딴 별 3개는 덤이에요.`:'<b>별 3개를 7번</b> 따면 은 휘장(공적 100), 다음 날부터 <b>자판을 가리고 별 3개</b>를 따면 금 휘장(공적 200)이에요. 7번은 하루에 세 번까지 세고, 처음 딴 별 3개는 덤이에요.');
+  $('mapd').innerHTML='섬마다 구출, 비행, 대장전 임무가 있어요. 셋을 마치면 다음 섬이 열려요. 어려우면 통과 기준이 조금씩 쉬워져요. 별 둘이면 속도 경주도 열려요. '+(blind()?`잘 치는 글자는 자판에서 사라져요. <b>별 3개를 7번</b> 따면 금 휘장(공적 ${gain(100)})이에요. 7번은 하루에 세 번까지 세고, 처음 딴 별 3개는 덤이에요.`:'<b>별 3개를 7번</b> 따면 은 휘장(공적 100), 다음 날부터 <b>자판을 가리고 별 3개</b>를 따면 금 휘장(공적 200)이에요. 7번은 하루에 세 번까지 세고, 처음 딴 별 3개는 덤이에요.');
   $('tipd').textContent='오늘의 비법: '+TIP[dayNo()%TIP.length];
   const T=TOD(),dn=due().length,flown=Object.keys(S.best).length>0,rs=ST.map((_,i)=>i).filter(canRace),ri=rs.sort((a,b)=>(S.rc[a]||0)-(S.rc[b]||0)||b-a)[0];
   const ok=x=>x?'<b>오늘 완료</b>':'';
@@ -570,7 +573,7 @@ function choose(pool,n){ // 헷갈리는 글자가 든 낱말이 더 자주 나�
   a=a.slice(0,n);return a.sort(()=>Math.random()-.5)}
 function letters(ls,k){const a=[];while(a.length<k){const c=pick(ls);if(ls.length>1&&c==a.at(-1))continue;a.push(c)}ls.slice(0,k).forEach((c,i)=>{if(!a.includes(c))a[i]=c});return a.map(c=>[c,''])}
 function start(i,race,warm,quest_){
-  if(blind())S.kb=!!warm;aid='';let items;const klen=a=>a.reduce((n,x)=>n+[...x[0]].flatMap(c=>split(c).keys).length,0);
+  if(blind())S.kb=!!warm;NK=[];on_=0;let items;const klen=a=>a.reduce((n,x)=>n+[...x[0]].flatMap(c=>split(c).keys).length,0);
   if(warm){items=letters([...ST[i].l],12)}
   else if(i==-1){const w=train();if(!w.length)return;const all=ST.filter((s,j)=>s.w&&j<11&&open(j)).flatMap(s=>s.w).filter(x=>[...x[0]].some(c=>split(c).keys.some(k=>w.includes(k))));items=[...letters(w,16),...choose(all,5)]}
   else if(i==-2){ // 복습: 때가 된 낱말 먼저, 모자라면 덜 익은 낱말, 글자는 틀리거나 느린 것부터
@@ -608,19 +611,25 @@ function show(){
 let shift=false;
 function keys(){
   $('kb').innerHTML=ROWS.map((r,y)=>'<div>'+(y==2?'<button class="w" data-c="SL" style="--c:#ffb3a7">Shift</button>':'')+r.map(([c,j,f])=>`<button data-c="${c}" class="${c=='KeyF'||c=='KeyJ'?'bump':''}" style="--c:${FC[f]}">${shift&&UP[j]||j}</button>`).join('')+(y==0&&run?.fix?'<button class="w" data-c="BS" style="--c:#ffb3a7">← 지우기</button>':'')+(y==2?'<button class="w" data-c="SR" style="--c:#ffb3a7">Shift</button>':'')+'</div>').join('')+'<div><button class="sp" data-c="Space" style="--c:#ffe6c0" aria-label="스페이스"></button></div><svg id="gh" aria-hidden="true"></svg>';
-  $('kbt').hidden=!!(blind()&&(ch||bt?.ex));$('kb').classList.toggle('off',!S.kb);$('play').classList.toggle('hand',S.kb&&S.hand);$('hdt').hidden=!S.kb;$('hdt').textContent=S.hand?'손 가리기':'손 보기';$('kbt').textContent=blind()?S.kb?'자판 가리기':'자판 보기 (별 2개까지)':S.kb?'자판 가리기 (코인 2배)':'자판 보기';
+  $('kbt').hidden=!!(blind()&&(ch||bt?.ex));const kb=S.kb||blind();$('kb').classList.toggle('off',!kb);fade();$('play').classList.toggle('hand',kb&&S.hand);$('hdt').hidden=!kb;$('hdt').textContent=S.hand?'손 가리기':'손 보기';$('kbt').textContent=blind()?S.kb?'외운 글자 가리기':'자판 다 보기 (별 2개까지)':S.kb?'자판 가리기 (코인 2배)':'자판 보기';
 }
-// 2생에서는 자판이 가려져 있다. 같은 글자를 두 번 이어서 틀리면 그 자리만 잠깐 보여 준다
-let aid='',ok_='',on_=0;const light=(K,sk,key)=>{const v=S.kb||!!aid&&aid==key;$('kb').classList.toggle('off',!v);$('kb').querySelectorAll('button').forEach(b=>b.classList.toggle('hit',v&&(b.dataset.c==K.code||b.dataset.c==sk)))};
+// 2생에서는 외운 글자만 자판에서 사라진다. 맞으면 +1, 틀리면 -3, 10이 되면 외운 글자. 외운 글자를 두 번 이어서 틀리면 다시 보인다
+const KN=10,JM=()=>Object.keys(KEY).filter(k=>/[ㄱ-ㅣ]/.test(k)),kv=k=>S.kn[k]??(S.wo.includes(k)&&!(k in S.wk)?KN:0),knows=k=>blind()&&kv(k)>=KN,knN=()=>JM().filter(knows).length;
+let ok_='',on_=0,NK=[],seeK=true;
+function fade(){const g=blind()&&!S.kb;$('kb').querySelectorAll('button').forEach(b=>{const j=CODE[b.dataset.c];b.classList.toggle('gone',!!(g&&j&&j!=' '&&knows(shift&&UP[j]||j)))});$('knc').hidden=!g;if(g&&!$('knc').dataset.t)$('knc').textContent=`외운 글자 ${knN()}/${JM().length}`}
+const light=(K,sk,key)=>{seeK=S.kb||blind()&&!knows(key);$('kb').classList.toggle('off',!S.kb&&!blind());fade();$('kb').querySelectorAll('button').forEach(b=>b.classList.toggle('hit',seeK&&(b.dataset.c==K.code||b.dataset.c==sk)))};
+function tellK(t){const e=$('knc');e.dataset.t=1;e.textContent=t;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');clearTimeout(tellK.t);tellK.t=setTimeout(()=>{delete e.dataset.t;e.classList.remove('pop');fade()},1800)}
 const WK=25;function weak(k,ok){if(!k||k==' '||!KEY[k])return;const n=S.wk[k];if(ok){if(n!=null&&(S.wk[k]=n+1)>=WK){delete S.wk[k];if(!S.wo.includes(k))S.wo=[...S.wo,k]}return}
   if(n!=null)S.wk[k]=Math.max(0,n-5);else{const m=S.miss[k]||0;if(m>=3&&m/(m+(S.hit[k]||0))>.12)S.wk[k]=0}}
-function oops(k){weak(k,0);if(S.kb||!blind()||!k||!KEY[k])return;on_=ok_==k?on_+1:1;ok_=k;if(on_>1){aid=k;on_=0;const K=KEY[k];light(K,K.sh?(K.f<4?'SR':'SL'):'',k)}}
-const good=k=>{weak(k,1);if(aid==k)aid='';if(ok_==k)on_=0},cap=(R,s)=>blind()&&R.see?Math.min(2,s):s,peek='자판을 보면서 친 판은 별 2개까지예요. 다음에는 안 보고 도전!';
+function oops(k){weak(k,0);if(S.kb||!blind()||!k||!/[ㄱ-ㅣ]/.test(k))return;on_=ok_==k?on_+1:1;ok_=k;const n=kv(k);if(n<KN)S.kn[k]=Math.max(0,n-3);else if(on_>1){S.kn[k]=KN-5;on_=0;tellK(`${k} 다시 보여 줄게요`);const K=KEY[k],sk=K.sh?(K.f<4?'SR':'SL'):'';light(K,sk,k);ghost(K,sk)}}
+const good=k=>{weak(k,1);if(ok_==k)on_=0;if(!blind()||S.kb||!/[ㄱ-ㅣ]/.test(k))return;const n=kv(k);if(n>=KN)return;S.kn[k]=n+1;if(n+1>=KN){NK=[...NK.filter(x=>x!=k),k];tellK(`${k} 외웠다!  ${knN()}/${JM().length}`);[880,1175,1568].forEach((f,i)=>beep(f,.12,i*.07))}},cap=(R,s)=>blind()&&R.see?Math.min(2,s):s,peek='자판을 다 보면서 친 판은 별 2개까지예요. 다음에는 안 보고 도전!';
+// 판이 끝나면 새로 외운 글자를 알려 준다
+function learned(notes){const L=NK.filter(knows);NK=[];if(L.length)notes.push(`새로 외운 글자: ${L.join(' ')} (모두 ${knN()}/${JM().length})`);if(L.length&&knN()==JM().length)notes.push('자판을 통째로 외웠어요! 대단해요!')}
 const cur=()=>{const w=run.items[run.p][0],s=split(w[run.c]);return{w,s,key:s.keys[run.k]}};
 /* ---------- 자판 위의 투명한 손: 쉬는 손가락은 기본 자리, 칠 손가락만 목표 키로 뻗는다 ---------- */
 const HOME=['KeyA','KeyS','KeyD','KeyF','KeyJ','KeyK','KeyL','Semicolon'],calm=matchMedia('(prefers-reduced-motion:reduce)');
 function ghost(K,sk){
-  const G=$('gh');if(!S.kb||!S.hand){G.innerHTML='';return}
+  const G=$('gh');if(!seeK||!S.hand){G.innerHTML='';return}
   const o=$('kb').getBoundingClientRect(),at=c=>{const b=$('kb').querySelector(`[data-c="${c}"]`).getBoundingClientRect();return[b.left-o.left+b.width/2,b.top-o.top+b.height/2,b.width,b.height]};
   const home=HOME.map(at),sp=at('Space'),rh=at('KeyV')[1]-home[3][1],low=home[0][1];
   const P=n=>n.map(v=>v.toFixed(1)).join(' '), KY=low+rh*2.05, pit=home[1][0]-home[0][0];
@@ -767,7 +776,7 @@ function finish(){
   if(run.egg){hatch();return}
   if(run.warm){const i=run.i;if(run.ok/run.total>=.5)S.xp+=12;run=null;save();tune();battle(i,quest(i));return}
   const R=run,el=R.race?performance.now()-R.t0:R.ms,a=Math.round(R.ok/R.total*100),t=el?Math.round(R.total/(el/60000)):0;
-  const gM=R.quest?goalM(R.i):80,st=cap(R,a>=96?3:a>=90?2:a>=gM?1:0),fly=false,win=R.race&&a>=90&&t>=R.race,o=S.best[R.i]||{s:0,a:0,t:0};
+  const gM=R.quest?goalM(R.i):80,st=cap(R,a>=s3(R.i)?3:a>=s2(R.i)?2:a>=gM?1:0),fly=false,win=R.race&&a>=90&&t>=R.race,o=S.best[R.i]||{s:0,a:0,t:0};
   const b0=level(S.xp),first=!S.days.includes(today()),T=TOD(),notes=[];
   const py=pay(a,st>0),xp=Math.round((R.base+(R.race?(win?30:10):st*15))*py);let co=Math.round((R.race?(win?25:8):5+st*8+R.gem*2)*py);if(!S.kb&&!blind())co*=2;
   if(first&&py){co+=20;S.days.push(today());notes.push('오늘 첫 비행 +20 코인')}
@@ -779,7 +788,7 @@ function finish(){
   if(R.fx)notes.push(`틀린 곳 ${R.fx}군데를 스스로 고쳤어요!`);
   const qp=R.quest&&a>=gM;if(R.quest&&!qp&&py){S.qf={...S.qf,[R.i]:(S.qf?.[R.i]||0)+1};notes.push(`다음 목표는 ${goalM(R.i)}%예요`)}if(qp){S.qf={...S.qf,[R.i]:0};S.qs={...S.qs,[R.i]:2};notes.push('임무 2 완료! 이제 대장전이에요')}
   if(R.kb0)S.kb=true;
-  R.win=win;tally(R,a,t,R.total,R.max);if(blind()&&R.see&&a>=96&&!R.race)notes.push(peek);
+  R.win=win;tally(R,a,t,R.total,R.max);if(blind()&&R.see&&a>=s3(R.i)&&!R.race)notes.push(peek);else if(st&&st<3&&!R.race&&!R.quest)notes.push(`별 3개까지 정확도 ${s3(R.i)-a}% 남았어요`);learned(notes);
   // 이미 구한 섬은 비행과 연습에서 딴 별도 지도에 남긴다 (아직 안 구한 섬은 대장전을 이길 때 반영된다)
   if(!R.race&&R.i>=0&&o.s>0&&st>0)S.best[R.i]={...o,s:Math.max(o.s,st),a:Math.max(o.a,a),t:Math.max(o.t,a>=80?t:0)};
   const aw=st==3&&!R.race&&R.i>=0?award(R.i,R,a,notes,o.s):null;
@@ -846,7 +855,7 @@ function battle(i,q=3){
   else{words=[...due(),...Object.keys(S.box).filter(k=>WORD[k])].filter((k,j,a)=>a.indexOf(k)==j).slice(0,16).map(k=>WORD[k]).filter(w=>w[0].length<7);ls=[...new Set(ST.filter((x,j)=>x.l&&S.best[j]).flatMap(x=>[...x.l]))]}
   if(!words.length&&!ls.length)return;
   if(i>1&&i<11)words.push(...due().map(k=>WORD[k]).filter(w=>w[0].length<7&&!words.includes(w)).slice(0,4)); // 지난 섬의 복습 낱말이 섞여 나온다
-  const hp=3;if(blind())S.kb=false;aid='';
+  const hp=3;if(blind())S.kb=false;NK=[];on_=0;
   run=null;bt={i,q,mt:[],stun:0,ls,words,deck:[],again:[],wave:0,left:0,mons:[],hp,max:hp,g:0,need:24,combo:0,top:0,ok:0,bad:0,ms:0,kn:0,last:0,slow:1,coin:0,resc:{},shy:[],lost:0,m:{},P:pace(),next:1,ice:0,stop:true,shield:0,chain:0,keys:0};
   document.activeElement?.blur();$('home').hidden=true;$('play').hidden=false;$('play').classList.add('bt');
   $('st').textContent=i>=0?s.n+(q<3?` · 임무 ${q+1} ${QN[q]}`:''):i==-1?'글자 훈련 던전':'복습 던전';$('combo').textContent='';$('gho').innerHTML='';
@@ -880,6 +889,8 @@ function text(){ // 화면에 있는 몬스터와 첫 글자가 겹치지 않는
   if(!bt.deck.length)bt.deck=choose(bt.words,bt.words.length);
   const j=bt.deck.findIndex(free);return j<0?undefined:bt.deck.splice(j,1)[0];
 }
+// 몬스터가 다가오는 시간의 아래 한계. 2생은 자판을 외우는 중이라 덜 몰아붙인다
+const dfMin=()=>blind()?.9:.7;
 function spawn(o={}){
   const it=o.it||text();if(!it)return false;
   const ks=keysOf(it[0]),kind=o.boss?'boss':bt.wave>1&&bt.mons.some(m=>!m.item)&&Math.random()<.24?pick(['bomb','ice']):'';
@@ -887,7 +898,7 @@ function spawn(o={}){
   const fast=!kind&&Math.random()<.25,id=o.id??(Math.random()<.72?ids[0]:pick(ids)),shiny=!kind&&Math.random()<.04;
   const lanes=[0,1,2].filter(l=>!bt.mons.some(m=>m.lane==l&&!m.boss&&m.x>.72)),lane=o.boss?1:lanes.length?pick(lanes):null;if(lane==null){bt.again.push(it);return false}
   const m={id,it,keys:ks,k:0,x:1,lane,kind,item:kind=='bomb'||kind=='ice',boss:!!o.boss,words:o.words,wi:0,fast,shiny,slip:false,kb:0};
-  m.T=(ks.length/bt.P*60*(bt.wave==1?2.5:3.3)+6.5)*(fast?.72:1)*(bt.ex?Math.max(.9,S.df):S.df)*bt.slow;
+  m.T=(ks.length/bt.P*60*(bt.wave==1?2.5:3.3)+6.5)*(fast?.72:1)*Math.max(bt.ex?.9:dfMin(),S.df)*bt.slow;
   const e=m.el=document.createElement('div');e.className='mo'+(o.boss?' boss':'')+(fast?' fast':'')+(it[2]?' ang':'');
   e.innerHTML=`<span class="lb jua"></span>${kind=='bomb'?BOMB:kind=='ice'?ICE:mon(id,{bad:1,shiny})}${o.boss?'<span class="pips"></span>':''}`;$('mons').append(e);tag(m);window.G3?.add(m,MON[id]);place(m);bt.mons.push(m);if(shiny){shout('반짝이 등장!');beep(1400,.3)}return true;
 }
@@ -907,7 +918,7 @@ function step(d){
 }
 function check(){if(bt?.ex){if(!bt.left&&!bt.mons.length)trialEnd();return}if(bt&&!bt.stop&&bt.wave<4&&!bt.left&&!bt.mons.length){bt.stop=true;if(bt.q==0&&bt.wave==3){over(true);return}if(bt.q==2)bt.wave=3;setTimeout(()=>bt&&cards(),500)}}
 let hk='';
-function hint(){const m=bt.lock||[...bt.mons].sort((a,b)=>(a.boss?2:a.x)-(b.boss?2:b.x))[0],key=m?m.keys[m.k]:'',tag=key+(m?.it[0]||'')+S.kb+S.hand+shift+(aid==key);if(tag==hk)return;hk=tag;
+function hint(){const m=bt.lock||[...bt.mons].sort((a,b)=>(a.boss?2:a.x)-(b.boss?2:b.x))[0],key=m?m.keys[m.k]:'',tag=key+(m?.it[0]||'')+S.kb+S.hand+shift+knows(key);if(tag==hk)return;hk=tag;
   if(!m){$('gh').innerHTML='';$('kb').querySelectorAll('.hit').forEach(b=>b.classList.remove('hit'));$('tt').textContent='';return}
   const K=KEY[key],sk=K.sh?(K.f<4?'SR':'SL'):'';light(K,sk,key);ghost(K,sk);
   $('tt').textContent=(m.it[1]?m.it[0]+' = '+m.it[1]+'  ·  ':'')+(K.sh?'Shift + ':'')+FN[K.f]}
@@ -965,10 +976,10 @@ function choose1(i){const u=bt?.opts?.[i];if(!u||$('cards').hidden)return;u[2]()
 function leave(){clearInterval(cint);ch=null;if(window.G3)G3.exam=G3.trial=0;$('play').classList.remove('sht');$('play').classList.remove('ct');cancelAnimationFrame(braf);music(0);bt=null;hk='';$('cards').hidden=true;$('play').classList.remove('bt');$('scene').style.background='';$('fly').style.height='';$('mons').innerHTML=''}
 function over(win){
   if(bt.ex){trialEnd();return}
-  const B=bt;B.stop=true;const a=Math.round(B.ok/Math.max(1,B.ok+B.bad)*100),t=B.kn?Math.round(B.kn/(B.ms/60000)):0,gM=B.i<0?0:goalM(B.i),pass=win&&a>=gM,boss=B.i>=0&&B.q>1,st=cap(B,pass&&(boss||B.i<0)?(a>=96?3:a>=90?2:1):0);
+  const B=bt;B.stop=true;const a=Math.round(B.ok/Math.max(1,B.ok+B.bad)*100),t=B.kn?Math.round(B.kn/(B.ms/60000)):0,gM=B.i<0?0:goalM(B.i),pass=win&&a>=gM,boss=B.i>=0&&B.q>1,st=cap(B,pass&&(boss||B.i<0)?(a>=s3(B.i)?3:a>=s2(B.i)?2:1):0);
   const o=S.best[B.i]||{s:0,a:0,t:0},b0=level(S.xp),first=!S.days.includes(today()),T=TOD(),notes=[];
   // 난이도는 결과에 맞춰 스스로 바뀐다
-  S.df=Math.max(.5,Math.min(1.8,S.df*(win?a<75?1.05:(B.lost==0?.9:B.lost==1?.97:1.03):1.18)));
+  S.df=Math.max(dfMin(),Math.min(1.8,Math.max(dfMin(),S.df)*(win?a<80?1.1:a<s2(B.i)?1.04:a>=s3(B.i)&&!B.lost?.95:1:1.18)));
   const py=pay(a,pass),xp=Math.round((Math.min(B.keys,130)*.9+(pass?20+st*8:0))*py);let co=Math.round((B.coin*(pass?1:.5)+(pass?6+st*4:3))*py);if(!py)undo(B);if(!S.kb&&!blind())co*=2;
   if(first&&py){co+=20;S.days.push(today());notes.push('오늘 첫 모험 +20 코인')}
   if(B.i>=0&&win&&py)S.qf={...S.qf,[B.i]:pass?0:(S.qf?.[B.i]||0)+1};
@@ -976,7 +987,7 @@ function over(win){
   if(B.i>=0&&pass&&boss){let n=o.n||0,nd=o.nd||'';
     if(!(o.s>0)&&B.i<ST.length-1)notes.push(`새로 열린 섬: ${ST[B.i+1].n}`);if(st>1&&o.s<2)notes.push(`${ST[B.i].n} 속도 경주가 열렸어요`);
     S.best[B.i]={s:Math.max(o.s,st),a:Math.max(o.a,a),t:Math.max(o.t,a>=80?t:0),n,nd,w:(o.w||0)+1}}
-  if(win)tally(B,a,t,B.keys,B.top);if(blind()&&B.see&&pass&&a>=96&&(boss||B.i<0))notes.push(peek);
+  if(win)tally(B,a,t,B.keys,B.top);if(blind()&&B.see&&pass&&a>=s3(B.i)&&(boss||B.i<0))notes.push(peek);else if(st&&st<3)notes.push(`별 3개까지 정확도 ${s3(B.i)-a}% 남았어요`);learned(notes);
   const aw=st==3&&B.i>=0?award(B.i,B,a,notes,o.s):null;
   if(py){const mm=Math.ceil((pass?(boss||B.i<0?30+st*8:25):6)*py);notes.push(merit(B.i>=0?tired(B.i,mm,notes,aw):mm))}
   if(py)T[B.i==-2?'rev':B.i>=0?'fly':'x']=1;if(T.rev&&T.fly&&T.race&&!T.got){T.got=1;co+=40;notes.push('오늘의 보물 상자 +40 코인')}
@@ -1029,7 +1040,7 @@ function script(){const b=boss_(),{can}=known(),hg=/^(?:[가-힣]+(?: (?=[가-�
   return[{...S_(b,DRILL[1]),s:`${RK[S.rk+1]} 진급 시험을 시작한다. 경례!`,free:1},{p:b,s:'관등성명!',o:[`${RK[S.rk]}${hg?' '+hg:''}`],add:(hg?'':' ')+rest,r:[`좋다, ${RK[S.rk]} ${who()}! 훈련장으로!`],free:1},...(qz?[{...qz,free:1}]:[])]}
 /* ---- 훈련: 전투 엔진을 빌려 표적 사격과 게이트 방어를 치른다 ---- */
 const TR={shoot:['사격 훈련','표적에 적힌 글자를 치면 빛 대포가 나가요. 표적이 내려가기 전에 맞혀요!'],gate:['게이트 방어','먹구름 부대가 게이트로 몰려와요. 닿기 전에 글자를 쳐서 막아요!']};
-function trial(ph,C){if(blind())S.kb=false;aid='';const sh=ph=='shoot',{ls,ws}=known(),n=sh?shotN():8+Math.min(8,S.rk>>1),hp=5,k=Math.max(0,ST.findLastIndex((_,j)=>S.best[j]?.s>0)),e=Math.max(1,evo(level(S.xp).l));
+function trial(ph,C){if(blind())S.kb=false;NK=[];on_=0;const sh=ph=='shoot',{ls,ws}=known(),n=sh?shotN():8+Math.min(8,S.rk>>1),hp=5,k=Math.max(0,ST.findLastIndex((_,j)=>S.best[j]?.s>0)),e=Math.max(1,evo(level(S.xp).l));
   leave();run=null;if(window.G3)G3.trial=ph;
   bt={ex:ph,C,n,i:k,q:3,mt:[],stun:0,ls,words:ws.map(x=>[...x]),deck:[],again:[],wave:2,left:n,mons:[],hp,max:hp,g:0,need:24,combo:0,top:0,ok:0,bad:0,ms:0,kn:0,last:0,slow:(S.rk<4?1.3:1.1)*(1+.15*(S.ef||0)),coin:0,resc:{},shy:[],lost:0,m:{},P:pace(),next:1.2,ice:0,stop:true,shield:0,chain:0,keys:0,hit:0};
   document.activeElement?.blur();$('home').hidden=true;$('play').hidden=false;$('play').classList.add('bt');$('play').classList.toggle('sht',sh);$('gho').innerHTML='';$('combo').textContent='';
@@ -1051,7 +1062,7 @@ const freshC=()=>({ok:0,bad:0,ms:0,kn:0,keys:0,m:{},hit:0,n:0,hp:0});
 let ch=null,cint=0;
 function heroName(then){ask(`${badge(S.rk,96)}<h2>주인공 이름</h2><p>한글, 영어, 숫자 모두 20자까지 돼요. 진짜 이름 대신 별명이 좋아요. 진급 시험에서는 한글 부분만 직접 치고, 영어와 숫자는 저절로 붙어요.</p><input id="pn" maxlength="20" autocomplete="off" aria-label="주인공 이름" placeholder="용기사" value="${esc(S.pn)}"><p id="pm" role="status" style="color:var(--sun)"></p>`,[[then?'시험 보러 가기':'이 이름으로',null,1]]);$('pn').focus();
   D.querySelector('[data-b]').onclick=()=>{const v=$('pn').value.normalize('NFC').trim().replace(/\s+/g,' ');if(/[<>]/.test(v)){$('pm').textContent='< 와 > 는 쓸 수 없어요.';$('pn').focus();return}S.pn=v||'용기사';save();D.close();then?then():home()}}
-function exam(){if(blind())S.kb=false;aid='';
+function exam(){if(blind())S.kb=false;NK=[];on_=0;
   if(!S.pn){heroName(exam);return}
   ch={exam:1,st:script(),n:-1,op:[],lock:null,ok:0,bad:0,ms:0,kn:0,last:0,keys:0,late:0,wrong:0,m:{},P:pace(),slip:false,wait:true};
   document.activeElement?.blur();$('home').hidden=true;$('play').hidden=false;$('play').classList.add('ct');$('fly').innerHTML='';$('gho').innerHTML='';$('combo').textContent='';
