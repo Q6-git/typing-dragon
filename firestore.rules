@@ -1,0 +1,52 @@
+rules_version = '2';
+// 용 키우기 타자
+// weeks/{주}/p/{id}, hall/{id} : 랭킹. 누구나 읽는다
+// usage/{id}                   : 날짜별 연습 기록. 관리자만 읽는다
+// feedback/{id}                : 버그 신고와 의견. 누구나 보내고 관리자만 읽는다
+// admins/{uid}                 : 관리자. 콘솔에서만 만든다
+// ban/{id}                     : 랭킹에서 숨긴 사람. 관리자만 만든다
+// 쓰기는 자기 문서(<uid>_<사람>)만. 지우기는 본인과 관리자만.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() { return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function mine(id) { return request.auth != null && id.matches('^' + request.auth.uid + '_[a-z0-9]{1,14}$'); }
+    function put(id) { return mine(id) && request.resource.data.uid == request.auth.uid && request.resource.data.at == request.time
+      && !exists(/databases/$(database)/documents/ban/$(id)); }
+    function num(v, a, b) { return v is int && v >= a && v <= b; }
+    function base(d) { return d.name is string && d.name.size() >= 1 && d.name.size() <= 10 && !d.name.matches('(?s).*[<>&"].*') && num(d.rk, 0, 21) && num(d.lf, 1, 6); }
+
+    match /weeks/{week}/p/{id} {
+      allow read: if true;
+      allow create, update: if put(id) && week.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$') && base(request.resource.data)
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'rk', 'lf', 'wd', 'ws', 'sc', 'at'])
+        && num(request.resource.data.wd, 1, 7) && num(request.resource.data.ws, 0, 70)
+        && request.resource.data.sc == request.resource.data.wd * 1000 + request.resource.data.ws;
+      allow delete: if mine(id) || admin();
+    }
+    match /hall/{id} {
+      allow read: if true;
+      allow create, update: if put(id) && base(request.resource.data)
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'rk', 'lf', 'total', 'sc', 'at'])
+        && num(request.resource.data.total, 0, 5000)
+        && request.resource.data.sc == request.resource.data.lf * 100 + request.resource.data.rk;
+      allow delete: if mine(id) || admin();
+    }
+    match /usage/{id} {
+      allow read: if admin();
+      allow create, update: if put(id) && base(request.resource.data)
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'rk', 'lf', 'isle', 'lv', 'total', 'days', 'at'])
+        && num(request.resource.data.isle, 0, 12) && num(request.resource.data.lv, 1, 999) && num(request.resource.data.total, 0, 5000)
+        && request.resource.data.days is map && request.resource.data.days.size() <= 28;
+      allow delete: if mine(id) || admin();
+    }
+    match /feedback/{id} {
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid && request.resource.data.at == request.time
+        && request.resource.data.keys().hasOnly(['uid', 'kind', 'text', 'info', 'at']) && request.resource.data.kind in ['bug', 'idea', 'etc']
+        && request.resource.data.text is string && request.resource.data.text.size() >= 2 && request.resource.data.text.size() <= 500
+        && request.resource.data.info is string && request.resource.data.info.size() <= 400;
+      allow read, delete: if admin();
+    }
+    match /admins/{uid} { allow get: if request.auth != null && request.auth.uid == uid; }
+    match /ban/{id} { allow read, create, delete: if admin(); }
+  }
+}
