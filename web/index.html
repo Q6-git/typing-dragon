@@ -122,7 +122,7 @@ button:disabled{cursor:default}:focus-visible{outline:4px solid var(--hot);outli
 <div class="shbot"><div id="shl" hidden></div><div id="acts"></div><div class="shp"><section><h3>용</h3><div id="shd" class="shs"></div></section><section><h3>계급</h3><div id="shr" class="shs"></div></section></div></div>
 </main>
 <main id="base" hidden>
-<div class="shtop"><button id="bsx">나가기</button><h2 id="bst"></h2><span class="jua" style="font-size:20px"><i class="coin"></i><span id="bsc"></span></span></div>
+<div class="shtop"><button id="bsx">나가기</button><div id="bsn" role="group" aria-label="땅 고르기"><button data-l="1">마당</button><button data-l="0">본부</button><button data-l="2">앞바다</button></div><span class="jua" style="font-size:20px"><i class="coin"></i><span id="bsc"></span></span></div>
 <div id="bsg"><div id="bsl"></div><div id="bsz"><button data-z="1.2" aria-label="크게 보기">+</button><button data-z="0.8333" aria-label="작게 보기">−</button><button data-z="0">전체 보기</button></div><p id="bsm" role="status"></p></div>
 <div class="shbot"><div id="bsp"></div><div id="bsd" class="shs"></div></div>
 </main>
@@ -235,7 +235,7 @@ dialog textarea{width:100%;height:74px;background:#0b080c;color:#cbb9bf;border:1
 #stg,#bsg{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#stg:active{cursor:grabbing}#stg canvas,#bsg canvas{position:absolute;inset:0;width:100%;height:100%}
 #shn{position:absolute;left:18px;top:12px;pointer-events:none;text-shadow:0 2px 6px #000}#shn b{display:block;font:400 clamp(26px,4vw,40px)/1.1 "Do Hyeon",sans-serif;color:#ffe2ae}#shn span{font-size:16px;color:#fff}
 #shz,#bsz{position:absolute;right:14px;top:12px;display:grid;gap:8px;justify-items:end}#shz button,#bsz button{min-width:46px;padding:4px 12px;font-size:18px;background:#160f17d9}
-#shm,#bsm{position:absolute;left:0;right:0;bottom:10px;text-align:center;margin:0;color:#ffe9c8;text-shadow:0 1px 5px #000,0 0 10px #000;pointer-events:none;font-size:17px}
+#shm,#bsm{position:absolute;left:0;right:0;bottom:10px;text-align:center;margin:0;color:#ffe9c8;text-shadow:0 1px 5px #000,0 0 10px #000;pointer-events:none;font-size:17px}#bsm:not(:empty){left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:92%;background:#160f17d9;border-radius:8px;padding:3px 14px;z-index:2}
 .shbot{padding:10px 16px 12px;display:grid;gap:10px;min-width:0}#acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#acts button{font-size:19px;padding:6px 18px}#acts button.on{border-color:var(--sun);box-shadow:inset 0 0 0 1px var(--sun);color:#ffe2ae}#acts button.na{opacity:.45}
 .shp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px}.shp section{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}.shp h3{margin:0;font:18px "Do Hyeon",sans-serif;color:var(--soft)}
 .shs{display:flex;gap:6px;overflow-x:auto;padding:3px}#show .shs button{flex:none;display:grid;justify-items:center;width:78px;padding:3px 2px 5px;font-size:15px;line-height:1.2;color:#fff}.shs svg{width:58px;height:56px}#show .shs .on{border-color:var(--sun);box-shadow:inset 0 0 0 1px var(--sun);background:#4a2a1a}.shs .na{color:var(--soft)!important}
@@ -243,7 +243,7 @@ dialog textarea{width:100%;height:74px;background:#0b080c;color:#cbb9bf;border:1
 @media(max-width:820px){.shp{grid-template-columns:minmax(0,1fr);gap:6px}#acts button{padding:4px 12px;font-size:17px}.shtop h2{font-size:20px}}
 .nopay{color:#ffb08a}
 .op .auto{font-size:.8em;color:#9fd8ff;white-space:pre}
-#bsz{z-index:3}#bsl button{position:absolute;left:0;top:0;min-height:0!important;padding:2px 10px;font-size:16px;line-height:1.35;background:#160f17d9;border-radius:6px;white-space:nowrap;z-index:1}#bsl button.on{border-color:var(--sun);color:#ffe2ae;z-index:2}#bsl button.can{border-color:#6fe3a4}#bsl button.lk{opacity:.6}
+#bsz{z-index:3}#bsn{display:flex;gap:6px}#base .shtop>span{white-space:nowrap}@media(max-width:480px){#base .shtop{gap:6px;padding:8px}#base .shtop button{padding:4px 9px;font-size:16px}#base .shtop>span{font-size:16px!important}}#bsn button{padding:4px 14px;font-size:18px;background:#160f17d9}#bsn button.on{border-color:var(--sun);box-shadow:inset 0 0 0 1px var(--sun);color:#ffe2ae}#bsd button[aria-disabled=true]{opacity:.5}#bsl button{position:absolute;left:0;top:0;min-height:0!important;padding:2px 10px;font-size:16px;line-height:1.35;background:#160f17d9;border-radius:6px;white-space:nowrap;z-index:1}#bsl button.on{border-color:var(--sun);color:#ffe2ae;z-index:2}#bsl button.can{border-color:#6fe3a4}#bsl button.lk{opacity:.6}
 #bsp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:104px;max-width:1100px;width:100%;margin:0 auto}#bsp>div:first-child{flex:1 1 300px;min-width:0}#bsp h3{margin:0;font:26px "Do Hyeon",sans-serif;color:#ffe2ae}#bsp p{margin:2px 0;color:var(--soft);font-size:16px}#bsp .act{display:flex;flex-wrap:wrap;gap:8px}#bsp button{font-size:18px;padding:6px 16px}#bsp button[aria-disabled=true]{opacity:.5}
 .lvp{display:inline-flex;gap:4px;margin-left:10px;vertical-align:3px}.lvp i{width:16px;height:9px;border-radius:2px;background:#4a3a44}.lvp .f{background:var(--sun)}
 #base .shs{justify-content:safe center}#base .shs button{flex:none;font-size:16px;padding:4px 12px;line-height:1.25}#base .shs small{display:block;font:13px "Noto Sans KR",sans-serif;color:var(--soft)}#base .shs .on{border-color:var(--sun);box-shadow:inset 0 0 0 1px var(--sun);background:#4a2a1a}#bsb.can{border-color:#6fe3a4;color:#c8ffde}
@@ -342,8 +342,12 @@ const HUE={red:['#ef5a3c','#c43c26','#ffe0a3'],green:['#4fb858','#2f8a43','#f3f3
 const ITEM=[['gclaw','황금 발톱',60],['gtail','황금 꼬리',110],['garmor','황금 갑옷',180],['gold','황금 비늘',260],['gcrown','황금 왕관',0,'진급 시험에 한 번 합격하면 받아요'],['gwing','황금 날개',0,'대장전에서 별 2개(정확도 90%)를 받으면 얻어요'],['gneck','황금 목걸이',0,'E'],['gflag','황금 깃발',0,'E'],['gorb','황금 여의주',0,'E'],['xsword','황금 검',0,'E'],['xshield','황금 방패',0,'E'],['xcape','황금 망토',0,'E'],['green','에메랄드 비늘',70],['violet','보랏빛 비늘',120],['storm','번개 비늘',0,'2생으로 환생하면 받아요'],['lclaw','번개 발톱',300],['ltail','번개 꼬리',450],['lcrown','번개 왕관',600],['larmor','번개 갑옷',700],['lwing','번개 날개',900],['lring','천둥 고리',1050]];
 const EGG=['xsword','gneck','xshield','gflag','xcape','gorb'],EGGT='대장의 황금 알에서 나와요',itemImg=(id,cls='',on=[id])=>id[0]=='x'?(window.G3?G3.heroImg(S.rk,cls,0,on):badge(S.rk,80)):dragon(Math.max(1,evo(level(S.xp).l)),on,cls);
 // 우리 기지: [id, 이름, 설명, 필요한 계급, 기본값, 해 보기, 말]
-const BD=[['barrack','막사','병사들이 자는 곳. 키울수록 병사가 한 명씩 늘어요.',0,20,'기상 나팔','기상! 모두 일어나라!'],['yard','연병장','병사들이 줄 맞춰 훈련하는 넓은 마당이에요.',0,25,'단체 경례','부대, 차렷! 충성!'],['nest','용 둥지','용이 쉬는 곳. 여기서 먹이를 주고 쓰다듬어요.',1,30,'',''],['cook','취사장','맛있는 밥을 짓는 곳. 키우면 새 먹이가 나와요.',2,40,'밥 짓기','오늘 점심은 불고기!'],['train','훈련소','표적 맞히기와 장애물 넘기를 연습해요.',3,60,'사격 연습','명중! 명중!'],['gas','화생방 훈련장','연기 속에서 방독면 쓰는 법을 배워요.',4,75,'화생방 훈련','콜록콜록! 방독면 착용!'],['tower','망루','멀리서 오는 먹구름 부대를 살펴요.',6,90,'신호탄 쏘기','이상 무! 신호탄 발사!'],['hq','사령부','작전을 짜는 부대의 중심이에요.',9,120,'승리 축포','우리 부대 만세!']],BMUL=[1,1.6,2.4,3.4,4.6];
-const blv=id=>S.bs[id]||0,bcost=id=>Math.round(BD.find(b=>b[0]==id)[4]*BMUL[blv(id)]/5)*5,bsum=()=>BD.reduce((n,b)=>n+blv(b[0]),0),BN=[[0,'빈 땅'],[1,'작은 야영지'],[6,'전초 기지'],[14,'주둔지'],[24,'요새'],[34,'하늘 요새'],[40,'전설의 하늘 사령부']],bname=()=>BN.findLast(x=>bsum()>=x[0])[1];
+const BD=[['barrack','막사','병사들이 자는 곳. 키울수록 병사가 한 명씩 늘어요.',0,20,'기상 나팔','기상! 모두 일어나라!'],['yard','연병장','병사들이 줄 맞춰 훈련하는 넓은 마당이에요.',0,25,'단체 경례','부대, 차렷! 충성!'],['nest','용 둥지','용이 쉬는 곳. 여기서 먹이를 주고 쓰다듬어요.',1,30,'',''],['cook','취사장','맛있는 밥을 짓는 곳. 키우면 새 먹이가 나와요.',2,40,'밥 짓기','오늘 점심은 불고기!'],['train','훈련소','표적 맞히기와 장애물 넘기를 연습해요.',3,60,'사격 연습','명중! 명중!'],['gas','화생방 훈련장','연기 속에서 방독면 쓰는 법을 배워요.',4,75,'화생방 훈련','콜록콜록! 방독면 착용!'],['tower','망루','멀리서 오는 먹구름 부대를 살펴요.',6,90,'신호탄 쏘기','이상 무! 신호탄 발사!'],['hq','사령부','작전을 짜는 부대의 중심이에요.',9,120,'승리 축포','우리 부대 만세!'],['port','항구','배가 드나드는 곳. 키울수록 배가 커져요.',0,90,'출항','뿌우! 출항한다!','sea'],['light','등대','밤바다를 환하게 비춰요.',0,70,'불 밝히기','등대 불을 켜라!','sea'],['sub','잠수함 기지','깊은 바다를 지키는 잠수함이 쉬는 곳이에요.',0,130,'긴급 부상','잠수, 그리고 부상!','sea']],BMUL=[1,1.6,2.4,3.4,4.6];
+const blv=id=>S.bs[id]||0,bcost=id=>Math.round(BD.find(b=>b[0]==id)[4]*BMUL[blv(id)]/5)*5,bsum=()=>BD.reduce((n,b)=>n+blv(b[0]),0),BN=[[0,'빈 땅'],[1,'작은 야영지'],[6,'전초 기지'],[14,'주둔지'],[24,'요새'],[34,'하늘 요새'],[40,'전설의 하늘 사령부'],[50,'하늘과 바다의 대함대']],bname=()=>BN.findLast(x=>bsum()>=x[0])[1];
+// 땅: 꾸미기 마당(gar 단계)은 처음부터 있고 넓힐 수 있다. 앞바다(sea)는 외운 글자와 코인으로 연다
+const land=k=>S.ld?.[k]||0,blk=b=>b[7]?!land(b[7]):mrk()<b[3],bmax=()=>land('sea')?55:40,SEA={k:12,c:500},GARC=[300,800],GSZ=[[7,5],[9.5,6],[12,7]];
+// 장식: [종류, 이름, 코인, 반지름, 해 보기]
+const DC=[['tree','사과나무',50,.9,'흔들기'],['flower','꽃밭',50,.9,'꽃잎 날리기'],['lamp','가로등',80,.7,'반짝이기'],['pole','깃발',100,.6,'펄럭이기'],['cannon','대포',150,1.2,'발사'],['fount','분수',200,1.7,'물 뿜기'],['tank','탱크',250,1.7,'발사'],['statue','황금 용 동상',300,1.3,'빛내기']],DMAX=40,dcOf=t=>DC.find(x=>x[0]==t);
 const FOOD=[['meat','고기',10,0,5,1],['fish','물고기',20,1,8,2],['apple','황금 사과',30,3,12,3]],AF=[[0,'서먹한 사이'],[5,'친구'],[15,'단짝'],[40,'가족'],[90,'영혼의 짝']],afi=()=>AF.findLastIndex(x=>S.aff>=x[0]);
 const GOLD=['gclaw','gtail','garmor','gold','gcrown','gwing'],OLD={scarf:30,glass:50,hat:90,bow:150,crown:220},allG=()=>GOLD.every(x=>S.on.includes(x));
 // 2생 번개 세트. 같은 자리의 황금 부위와는 하나만 입는다
@@ -382,7 +386,7 @@ const star=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2
 const stars=n=>`<span class="stars" role="img" aria-label="별 ${n}개">${[1,2,3].map(i=>star(i<=n)).join('')}</span>`;
 
 /* ---------- 저장 ---------- */
-const SK='dragon-typing-1', NEW=()=>({v:1,name:'',xp:0,coins:0,best:{},own:[],on:[],days:[],log:[],miss:{},hit:{},sound:true,kb:true,hand:true,box:{},ms:{},rc:{},day:{},fr:{},shy:{},pt:-1,df:1,seen:0,rk:0,mr:0,pn:'',qs:{},qf:{},ef:0,eg:{},egp:[],tu:{},bk:0,md:{},ct:null,bg:{},fxd:'',bs:{},fd:{},aff:0,sp:0,at:0,lf:1,past:[],wk:{},wo:[],hs:{},net:{},kn:{}});
+const SK='dragon-typing-1', NEW=()=>({v:1,name:'',xp:0,coins:0,best:{},own:[],on:[],days:[],log:[],miss:{},hit:{},sound:true,kb:true,hand:true,box:{},ms:{},rc:{},day:{},fr:{},shy:{},pt:-1,df:1,seen:0,rk:0,mr:0,pn:'',qs:{},qf:{},ef:0,eg:{},egp:[],tu:{},bk:0,md:{},ct:null,bg:{},fxd:'',bs:{},ld:{},dc:[],fd:{},aff:0,sp:0,at:0,lf:1,past:[],wk:{},wo:[],hs:{},net:{},kn:{}});
 let S=NEW(),run=null,pid='kid',PF=[{id:'kid',n:'나'}],PS={};
 // 로그인 없이 누구나 할 수 있게, 기록은 이 브라우저에만 저장한다
 const PK='dragon-typing-people',lk=id=>SK+'-'+id;
@@ -463,7 +467,8 @@ function plan(cur){const G=[],T=TOD(),d=due().length,o=S.best[cur],isle=quest(cu
   if(S.best[11]?.s>0&&S.fxd!=today())G.push(['문장 고쳐 쓰기','틀린 글자를 지우고 다시 치는 연습이에요',()=>start(11,0)]);
   if(d>4&&!T.rev)G.push(['복습 던전',`다시 볼 낱말이 ${d}개 있어요`,()=>battle(-2)]);
   if(quest(cur)>2)G.push(go1);
-  const b=window.G3&&window.BASE&&BD.filter(x=>mrk()>=x[3]&&blv(x[0])<5&&S.coins>=bcost(x[0])).sort((x,y)=>blv(x[0])-blv(y[0]))[0];if(b)G.push([`${b[1]} ${blv(b[0])?'키우기':'짓기'}`,`${bcost(b[0])}코인이면 돼요 (지금 ${S.coins})`,()=>{openBase();bsel(b[0])}]);
+  const b=window.G3&&window.BASE&&BD.filter(x=>!blk(x)&&blv(x[0])<5&&S.coins>=bcost(x[0])).sort((x,y)=>blv(x[0])-blv(y[0]))[0];if(b)G.push([`${b[1]} ${blv(b[0])?'키우기':'짓기'}`,`${bcost(b[0])}코인이면 돼요 (지금 ${S.coins})`,()=>{openBase();bland(b[7]?2:0);bsel(b[0])}]);
+  if(window.G3&&window.BASE&&!land('sea')&&knN()>=SEA.k&&S.coins>=SEA.c)G.push(['앞바다 열기',`외운 글자 ${SEA.k}개 달성! ${SEA.c}코인이면 돼요`,()=>{openBase();bland(2)}]);
   {const l=window.G3&&S.lf>1&&ITEM.find(x=>BOLT.includes(x[0])&&!S.own.includes(x[0]));if(l&&S.coins>=l[2])G.push([`${l[1]} 사기`,`${l[2]}코인이면 돼요 (지금 ${S.coins})`,()=>{setTab('me');$('shop').querySelector(`[data-id="${l[0]}"]`).scrollIntoView({block:'center'})}])}
   const r=ST.map((_,i)=>i).filter(canRace).sort((x,y)=>(S.rc[x]||0)-(S.rc[y]||0)||y-x)[0];if(r!=null)G.push([`${ST[r].n} 속도 경주`,`${aim(r)}타를 넘으면 새 기록이에요`,()=>start(r,1)]);
   if(train().length)G.push(['글자 훈련',`느리거나 자주 틀리는 글자: ${train().join(' ')}`,()=>battle(-1)]);
@@ -516,7 +521,7 @@ let tab='go';function setTab(t){tab=t;document.querySelectorAll('#home [data-tab
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const y=$('tabs').getBoundingClientRect().top;setTab(b.dataset.t);if(b.dataset.t=='rank')drawRank();if(y<=1){const h=document.querySelector('.hero').getBoundingClientRect();scrollTo(0,h.bottom+scrollY)}};
 $('tabs').onkeydown=e=>{const L=[...document.querySelectorAll('#tabs [role=tab]:not([hidden])')],i=L.indexOf(document.activeElement),d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d&&i>=0){e.preventDefault();const b=L[(i+d+L.length)%L.length];b.click();b.focus()}};
 function home(){
-  $('play').hidden=$('show').hidden=$('base').hidden=true;$('home').hidden=false;run=null;$('shb').hidden=!window.G3;$('bsb').hidden=!window.G3||!window.BASE;{const n=BD.some(b=>mrk()>=b[3]&&blv(b[0])<5&&S.coins>=bcost(b[0]));$('bsb').classList.toggle('can',n);$('bsb').textContent=n?'우리 기지 · 지을 수 있어요':'우리 기지'}
+  $('play').hidden=$('show').hidden=$('base').hidden=true;$('home').hidden=false;run=null;$('shb').hidden=!window.G3;$('bsb').hidden=!window.G3||!window.BASE;{const n=BD.some(b=>!blk(b)&&blv(b[0])<5&&S.coins>=bcost(b[0]));$('bsb').classList.toggle('can',n);$('bsb').textContent=n?'우리 기지 · 지을 수 있어요':'우리 기지'}
   const v=level(S.xp),e=evo(v.l),nx=EVO[e+1];
   $('pet').innerHTML=window.G3?'':dragon(e,S.on);
   oldHist();badges();drawBadges();setTab(tab);$('rtab').hidden=$('fbk').hidden=!NET();if(NET())setTimeout(sync,1500);if(tab=='rank')drawRank();$('tdot').hidden=!ready();
@@ -1156,21 +1161,48 @@ $('kbt').onclick=()=>{S.kb=!S.kb;$('kbt').blur();save();keys();redraw()};
 
 /* ---------- 우리 기지: 코인으로 건물을 짓고 용을 돌본다. 전투에는 영향을 주지 않는다 ---------- */
 let bv=null;const josa=(w,a,b)=>jo(w,a,b);
-function openBase(){look();const e=evo(level(S.xp).l);bv={sel:null};$('home').hidden=true;$('base').hidden=false;G3.gold=allG()?1:0;G3.thun=allL()?1:0;$('bsl').innerHTML=BD.map(b=>`<button data-b="${b[0]}"></button>`).join('');G3.labs=[...$('bsl').children].map(el=>({el,id:el.dataset.b}));
-  G3.base($('bsg'),e,S.on,S.rk,S.on.filter(x=>x[0]=='x'),G3.gr||0,S.bs,Object.fromEntries(BD.map(b=>[b[0],mrk()<b[3]])));$('bsm').textContent=bsum()?'건물을 눌러 보세요. 끌면 돌아가요.':'첫 건물을 지어 볼까요? 막사를 눌러 보세요.';bui();$('bsx').focus({preventScroll:true})}
+function openBase(){look();const e=evo(level(S.xp).l);bv={sel:null,land:0,dec:null};$('home').hidden=true;$('base').hidden=false;G3.gold=allG()?1:0;G3.thun=allL()?1:0;$('bsl').innerHTML=BD.map(b=>`<button data-b="${b[0]}"></button>`).join('');G3.labs=[...$('bsl').children].map(el=>({el,id:el.dataset.b}));
+  G3.base($('bsg'),e,S.on,S.rk,S.on.filter(x=>x[0]=='x'),G3.gr||0,S.bs,Object.fromEntries(BD.map(b=>[b[0],blk(b)])),S.ld,S.dc,S.past.map(p=>[p.e,p.on]));$('bsm').textContent=bsum()?'건물을 눌러 보세요. 끌면 돌아가요.':'첫 건물을 지어 볼까요? 막사를 눌러 보세요.';bui();$('bsx').focus({preventScroll:true})}
 function bui(){const id=bv.sel,f=document.activeElement?.closest?.('#bsp,#bsd,#bsl'),fi=f?[...f.querySelectorAll('button')].indexOf(document.activeElement):-1;
-  $('bst').textContent=`${bname()} · ${bsum()}/40`;$('bsc').textContent=S.coins;
-  const st=b=>mrk()<b[3]?'lk':blv(b[0])<5&&S.coins>=bcost(b[0])?'can':'';for(const el of $('bsl').children){const b=BD.find(x=>x[0]==el.dataset.b);el.className=st(b)+(b[0]==id?' on':'');el.textContent=b[1]+(blv(b[0])?` ${blv(b[0])}`:'')}
-  $('bsd').innerHTML=BD.map(b=>`<button data-b="${b[0]}" class="${b[0]==id?'on':''}">${b[1]}<small>${mrk()<b[3]?RK[b[3]]+'부터':blv(b[0])==5?'완성':blv(b[0])?`${blv(b[0])}단계`:'빈터'}</small></button>`).join('');
-  const b=BD.find(x=>x[0]==id);if(!b){$('bsp').innerHTML=`<div><h3>${bname()}</h3><p>코인으로 건물을 짓고 키워요. 계급이 오르면 새 건물을 지을 수 있어요.</p></div>`}
-  else{const l=blv(id),lk=mrk()<b[3],c=bcost(id),fd=S.fd.d==today()?S.fd.n:0;let act='';
+  $('bsc').textContent=S.coins;
+  for(const b of $('bsn').children){b.classList.toggle('on',+b.dataset.l==bv.land);b.setAttribute('aria-pressed',+b.dataset.l==bv.land)}
+  const st=b=>blk(b)?'lk':blv(b[0])<5&&S.coins>=bcost(b[0])?'can':'';for(const el of $('bsl').children){const b=BD.find(x=>x[0]==el.dataset.b);el.className=st(b)+(b[0]==id?' on':'');el.textContent=b[1]+(blv(b[0])?` ${blv(b[0])}`:'')}
+  if(bv.land==1)return gui(fi,f);if(bv.land==2&&!land('sea'))return sui();
+  $('bsd').innerHTML=BD.filter(b=>!!b[7]==(bv.land==2)).map(b=>`<button data-b="${b[0]}" class="${b[0]==id?'on':''}">${b[1]}<small>${blk(b)?RK[b[3]]+'부터':blv(b[0])==5?'완성':blv(b[0])?`${blv(b[0])}단계`:'빈터'}</small></button>`).join('');
+  const b=BD.find(x=>x[0]==id);if(!b){$('bsp').innerHTML=`<div><h3>${bname()} ${bsum()}/${bmax()}</h3><p>${bv.land==2?'건물을 누르면 짓고 키울 수 있어요. 배와 잠수함도 점점 커져요.':'코인으로 건물을 짓고 키워요. 계급이 오르면 새 건물을 지을 수 있어요.'}</p></div>`}
+  else{const l=blv(id),lk=blk(b),c=bcost(id),fd=S.fd.d==today()?S.fd.n:0;let act='';
     if(!lk&&l<5)act+=`<button class="${S.coins>=c?'go':''}" data-do="up" aria-disabled="${S.coins<c}">${l?'키우기':'짓기'} <i class="coin"></i>${c}</button>`;
     if(id=='nest'&&!lk&&l){const ck=blv('cook');act+=FOOD.map(x=>`<button data-do="${x[0]}" aria-disabled="${fd>=3||ck<x[3]||S.coins<x[2]}">${x[1]} <i class="coin"></i>${x[2]}</button>`).join('')+'<button data-do="pet">쓰다듬기</button>'}
     else if(l)act+=`<button data-do="play">${b[5]}</button>`;
-    $('bsp').innerHTML=`<div><h3>${b[1]}<span class="lvp" role="img" aria-label="${l}단계">${[0,1,2,3,4].map(i=>`<i class="${i<l?'f':''}"></i>`).join('')}</span></h3><p>${lk?`${RK[b[3]]}까지 진급하면 지을 수 있어요.`:id=='nest'&&l?`${esc(nm())}와 나: ${AF[afi()][1]}. 오늘 먹이 ${fd}/3번`:b[2]}</p></div><div class="act">${act}</div>`}
+    $('bsp').innerHTML=`<div><h3>${b[1]}<span class="lvp" role="img" aria-label="${l}단계">${[0,1,2,3,4].map(i=>`<i class="${i<l?'f':''}"></i>`).join('')}</span></h3><p>${lk?`${RK[b[3]]}까지 진급하면 지을 수 있어요.`:id=='nest'&&l?`${esc(nm())}와 나: ${AF[afi()][1]}. 오늘 먹이 ${fd}/3번${S.past.length?`. 함께 사는 용: ${S.past.map(p=>esc(p.name||p.lf+'생 용')).join(', ')}`:''}`:b[2]}</p></div><div class="act">${act}</div>`}
   if(fi>=0)f.querySelectorAll('button')[fi]?.focus({preventScroll:true})}
-function bsel(id){bv.sel=bv.sel==id?null:id;G3.focus(bv.sel);$('bsm').textContent='';beep(520,.08);bui()}
-function bdo(k){const id=bv.sel,b=BD.find(x=>x[0]==id),m=$('bsm');
+function bland(n){bv.land=n;bv.sel=bv.dec=null;G3.ghost(null);G3.land(n);$('bsm').textContent=['건물을 눌러 보세요. 끌면 돌아가요.','장식을 골라서 마음대로 놓아 보세요.',land('sea')?'건물을 눌러 보세요.':''][n];beep(440,.08);bui()}
+// 앞바다가 잠겨 있을 때
+function sui(){const k=knN(),ok=k>=SEA.k;$('bsd').innerHTML='';$('bsp').innerHTML=`<div><h3>앞바다</h3><p>${!blind()?'2생에서 자판 글자를 외우면 열 수 있는 땅이에요. 항구와 등대, 잠수함 기지를 지어요.':`외운 글자 ${Math.min(k,SEA.k)}/${SEA.k}${ok?'. 이제 열 수 있어요!':`. ${SEA.k-k}글자를 더 외우면 항구와 등대, 잠수함 기지를 지을 수 있어요.`}`}</p></div><div class="act"><button class="${ok&&S.coins>=SEA.c?'go':''}" data-do="sea" aria-disabled="${!ok||S.coins<SEA.c}">바다 열기 <i class="coin"></i>${SEA.c}</button></div>`}
+/* 마당: 장식을 사서 원하는 자리에 놓는다. bv.dec = {t,x,z,r,i} (i 가 없으면 새로 사는 것) */
+const drad=t=>dcOf(t)[3],dfree=(t,x,z,i=-1)=>{const [w,h]=GSZ[land('gar')],r=drad(t);return Math.abs(x)<=w+.5-r&&Math.abs(z)<=h+.5-r&&S.dc.every((d,j)=>j==i||Math.hypot(d[1]-x,d[2]-z)>=r+drad(d[0])-.25)};
+function dshow(){const d=bv.dec;G3.ghost(d&&{...d,old:d.i!=null,ok:d.i!=null||dfree(d.t,d.x,d.z),s:drad(d.t)})}
+function gui(fi,f){const d=bv.dec,g=land('gar');$('bsd').innerHTML=DC.map(x=>{const n=S.dc.filter(y=>y[0]==x[0]).length;return`<button data-d="${x[0]}" class="${d?.t==x[0]?'on':''}" aria-disabled="${S.coins<x[2]}">${x[1]}${n?` ${n}`:''}<small><i class="coin"></i>${x[2]}</small></button>`}).join('');
+  if(d){const x=dcOf(d.t),ok=d.i!=null||dfree(d.t,d.x,d.z);$('bsp').innerHTML=`<div><h3>${x[1]}</h3><p>${d.i!=null?'땅을 누르면 그 자리로 옮겨요.':ok?'놓고 싶은 땅을 누르고 놓기를 눌러요.':'여기는 좁아요. 다른 자리를 눌러요.'}</p></div><div class="act">${d.i!=null?`<button data-do="dtoy">${x[4]}</button>`:`<button class="${ok?'go':''}" data-do="dput" aria-disabled="${!ok}">놓기 <i class="coin"></i>${x[2]}</button>`}<button data-do="drot">돌리기</button>${d.i!=null?`<button data-do="ddel">치우기 <i class="coin"></i>+${x[2]/2}</button>`:''}<button data-do="dend">${d.i!=null?'다 됐어요':'그만두기'}</button></div>`}
+  else $('bsp').innerHTML=`<div><h3>내 마당</h3><p>장식 ${S.dc.length}/${DMAX}개. 놓은 장식을 누르면 움직여 보고 옮길 수 있어요.</p></div><div class="act">${g<2?`<button class="${S.coins>=GARC[g]?'go':''}" data-do="gar" aria-disabled="${S.coins<GARC[g]}">마당 넓히기 <i class="coin"></i>${GARC[g]}</button>`:''}</div>`;
+  if(fi>=0)f.querySelectorAll('button')[fi]?.focus({preventScroll:true})}
+function dnew(t){const x=dcOf(t),m=$('bsm');if(S.dc.length>=DMAX){m.textContent=`장식은 ${DMAX}개까지 놓을 수 있어요.`;beep(200);return}if(S.coins<x[2]){m.textContent=`${x[2]-S.coins}코인이 더 필요해요.`;beep(200);return}
+  const [w,h]=GSZ[land('gar')],A=[];for(let a=-Math.floor(w);a<=w;a++)for(let b=-h;b<=h;b++)if(dfree(t,a,b))A.push([a,b]);if(!A.length){m.textContent='빈자리가 없어요. 마당을 넓히거나 장식을 치워 봐요.';beep(200);return}
+  const o=bv.dec?.i==null&&bv.dec?[bv.dec.x,bv.dec.z]:[0,1];A.sort((p,q)=>Math.hypot(p[0]-o[0],p[1]-o[1])-Math.hypot(q[0]-o[0],q[1]-o[1]));bv.dec={t,x:A[0][0],z:A[0][1],r:0};m.textContent='';beep(520,.08);dshow();bui()}
+function dmove(x,z){const d=bv.dec;if(!d)return;const [w,h]=GSZ[land('gar')],r=drad(d.t),c=(v,l)=>Math.max(-Math.floor(l+.5-r),Math.min(Math.floor(l+.5-r),v));x=c(x,w);z=c(z,h);if(d.i!=null){if(!dfree(d.t,x,z,d.i)){$('bsm').textContent='거기는 좁아요. 다른 자리를 눌러요.';beep(200);return}S.dc[d.i]=[d.t,x,z,d.r];save();G3.decos(S.dc)}d.x=x;d.z=z;$('bsm').textContent='';beep(600,.06);dshow();bui()}
+function dpick(i){const q=S.dc[i];if(!q)return;bv.dec={t:q[0],x:q[1],z:q[2],r:q[3],i};G3.toy(i);$('bsm').textContent='';dshow();bui()}
+function ddo(k){const d=bv.dec,m=$('bsm');if(k=='sea'){if(knN()<SEA.k){m.textContent=blind()?`${SEA.k-knN()}글자를 더 외워야 해요. 섬 모험을 하면 외울 수 있어요.`:'2생에서 자판 글자를 외우면 열려요.';beep(200);return}if(S.coins<SEA.c){m.textContent=`${SEA.c-S.coins}코인이 더 필요해요.`;beep(200);return}S.coins-=SEA.c;S.ld={...S.ld,sea:1};save();G3.sea();tune();m.textContent='바다가 열렸다! 첫 건물을 지어 봐요.'}
+  else if(k=='gar'){const c=GARC[land('gar')];if(S.coins<c){m.textContent=`${c-S.coins}코인이 더 필요해요.`;beep(200);return}S.coins-=c;S.ld={...S.ld,gar:land('gar')+1};save();G3.garden(land('gar'));tune();m.textContent='마당이 넓어졌다!'}
+  else if(!d)return;else if(k=='dput'){if(!dfree(d.t,d.x,d.z)){m.textContent='여기는 좁아요. 다른 자리를 눌러요.';beep(200);return}const c=dcOf(d.t)[2];if(S.coins<c)return;S.coins-=c;S.dc=[...S.dc,[d.t,d.x,d.z,d.r]];save();bv.dec=null;G3.decos(S.dc);G3.ghost(null);G3.toy(S.dc.length-1);[180,140,300].forEach((f,i)=>beep(f,.12,i*.1,'square',.06));m.textContent=jo(dcOf(d.t)[1],'을','를')+' 놓았어요!'}
+  else if(k=='drot'){d.r=(d.r+1)%4;if(d.i!=null){S.dc[d.i]=[d.t,d.x,d.z,d.r];save();G3.decos(S.dc)}beep(600,.06);dshow()}
+  else if(k=='dtoy')G3.toy(d.i);
+  else if(k=='ddel'){const c=dcOf(d.t)[2]/2;S.coins+=c;S.dc=S.dc.filter((_,i)=>i!=d.i);save();bv.dec=null;G3.decos(S.dc);G3.ghost(null);beep(300,.1);m.textContent=`치웠어요. ${c}코인을 돌려받았어요.`}
+  else if(k=='dend'){bv.dec=null;G3.ghost(null);m.textContent=''}
+  bui()}
+// 그림과 맞춘 소리: 0 발사, 1 펑, 2 첨벙, 3 짤깍, 4 뱃고동
+if(window.G3)G3.pop=k=>{if(!bv)return;if(k==0)beep(900,.18,0,'sine',.03);else if(k==1){beep(85,.4,0,'sawtooth',.12);beep(1500,.12,.08,'triangle',.04)}else if(k==2){beep(140,.35,0,'sawtooth',.09);beep(420,.2,.05,'sine',.05)}else if(k==3)beep(740,.09,0,'triangle',.07);else beep(110,.9,0,'sawtooth',.1)};
+function bsel(id){if(id[0]=='@'){dpick(+id.slice(1));return}bv.sel=bv.sel==id?null:id;G3.focus(bv.sel);$('bsm').textContent='';beep(520,.08);bui()}
+function bdo(k){if(/^(d[a-z]{3}|sea|gar)$/.test(k))return ddo(k);const id=bv.sel,b=BD.find(x=>x[0]==id),m=$('bsm');
   if(k=='up'){const c=bcost(id);if(S.coins<c){m.textContent=`${c-S.coins}코인이 더 필요해요.`;beep(200);return}const n0=bname();S.coins-=c;S.bs={...S.bs,[id]:blv(id)+1};save();const l=blv(id);G3.build(id,l,false,S.bs,S.rk);[180,140,220].forEach((f,i)=>beep(f,.14,i*.13,'square',.06));setTimeout(tune,450);m.textContent=l==1?`${josa(b[1],'을','를')} 지었다!`:l==5?`${b[1]} 완성!`:`${b[1]} ${l}단계!`;if(bname()!=n0)m.textContent+=` 우리 부대가 ${bname()}가 됐어요!`.replace(/([가-힣])가 됐/,(s,x)=>x+((x.charCodeAt()-44032)%28?'이':'가')+' 됐')}
   else if(k=='play'){G3.play(id);m.textContent=b[6];if(id=='yard'||id=='barrack')[523,523,659,784].forEach((f,i)=>beep(f,.14,i*.13,'square',.04));else if(id=='gas')[160,140,165].forEach((f,i)=>beep(f,.12,i*.3,'sawtooth',.05));else beep(id=='cook'?660:880,.2)}
   else if(k=='pet'){G3.pet(afi());m.textContent=['용이 눈을 끔뻑여요.','용이 신나서 폴짝 뛰어요!','용이 빙그르르 돌아요!','용이 불꽃으로 인사해요!','용이 세상에서 나를 제일 좋아해요!'][afi()];[620,780].forEach((f,i)=>beep(f,.12,i*.1))}
@@ -1178,9 +1210,9 @@ function bdo(k){const id=bv.sel,b=BD.find(x=>x[0]==id),m=$('bsm');
     if(!G3.feed(k))return;const a0=afi(),e0=evo(level(S.xp).l);S.coins-=x[2];S.fd={d:today(),n:n+1};S.aff+=x[5];S.xp+=x[4];save();const a1=afi(),e1=evo(level(S.xp).l);m.textContent=a1>a0?`이제 우리는 ${AF[a1][1]}!`.replace('사이!','사이예요!'):`냠냠! 경험치 +${x[4]}`;setTimeout(()=>{[300,260,320].forEach((f,i)=>beep(f,.07,i*.14));if(a1>a0)tune()},1000);if(e1>e0)setTimeout(()=>{if(bv){openBase();$('bsm').textContent=`${EVO[e1][1]}으로 자랐다!`;tune()}},2300)}
   badges();bui()}
 $('bsb').onclick=openBase;$('bsx').onclick=()=>{bv=null;G3.labs=null;home();$('bsb').focus({preventScroll:true})};
-$('bsd').onclick=$('bsl').onclick=e=>{const b=e.target.closest('[data-b]');if(b)bsel(b.dataset.b)};$('bsp').onclick=e=>{const b=e.target.closest('[data-do]');if(b)bdo(b.dataset.do)};
-$('bsz').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;G3.zoom(+b.dataset.z);if(b.dataset.z=='0'){bv.sel=null;G3.focus(null);bui()}};
-addEventListener('keydown',e=>{if(!bv||D.open||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code=='Escape'){$('bsx').click();return}const t={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.06],ArrowDown:[0,.06]}[e.code];if(t){e.preventDefault();G3.turn(...t)}});
+$('bsd').onclick=$('bsl').onclick=e=>{const b=e.target.closest('[data-b]');if(b)bsel(b.dataset.b);const q=e.target.closest('[data-d]');if(q)dnew(q.dataset.d)};$('bsn').onclick=e=>{const b=e.target.closest('[data-l]');if(b)bland(+b.dataset.l)};$('bsp').onclick=e=>{const b=e.target.closest('[data-do]');if(b)bdo(b.dataset.do)};
+$('bsz').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;G3.zoom(+b.dataset.z);if(b.dataset.z=='0'){bv.sel=null;bv.dec=null;G3.ghost(null);G3.focus(null);bui()}};
+addEventListener('keydown',e=>{if(!bv||D.open||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code=='Escape'){$('bsx').click();return}const t={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.06],ArrowDown:[0,.06]}[e.code];if(t){e.preventDefault();if(bv.dec)dmove(bv.dec.x+Math.sign(t[0]),bv.dec.z+Math.sign(t[1]));else G3.turn(...t)}});
 
 /* ---------- 용 전시관: 지금까지 거쳐 온 용과 계급을 골라 돌려 보고 동작을 시켜 본다 ---------- */
 let vw=null;const ACT=[['fire','불뿜기'],['fly','날기'],['ride','올라타기'],['sal','경례'],['atk','공격 명령'],['flip','공중제비']];
@@ -1205,7 +1237,7 @@ for(const id of['grow','rks']){const go_=e=>{const l=e.target.closest('[tabindex
 for(const g of[$('stg'),$('bsg')]){const pt=new Map();let gap=0,mv=0;const dist=()=>{const [a,b]=[...pt.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
   g.onpointerdown=e=>{if(e.target.closest('button'))return;mv=0;pt.set(e.pointerId,[e.clientX,e.clientY]);try{g.setPointerCapture(e.pointerId)}catch{}if(pt.size==2)gap=dist()};
   g.onpointermove=e=>{const p=pt.get(e.pointerId);if(!p)return;mv+=Math.abs(e.clientX-p[0])+Math.abs(e.clientY-p[1]);if(pt.size==1&&mv>5)G3.turn((e.clientX-p[0])*.009,(e.clientY-p[1])*.005);pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size==2){const n=dist();if(gap)G3.zoom(n/gap);gap=n}};
-  g.onpointerup=g.onpointercancel=e=>{const one=pt.size==1&&pt.has(e.pointerId);pt.delete(e.pointerId);gap=0;if(e.type=='pointerup'&&one&&mv<6&&bv&&g.id=='bsg'){const id=G3.at(e.clientX,e.clientY);if(id&&id!=bv.sel)bsel(id)}};
+  g.onpointerup=g.onpointercancel=e=>{const one=pt.size==1&&pt.has(e.pointerId);pt.delete(e.pointerId);gap=0;if(e.type=='pointerup'&&one&&mv<6&&bv&&g.id=='bsg'){const id=G3.at(e.clientX,e.clientY);if(bv.land==1){if(id?.[0]=='@'&&!(bv.dec&&bv.dec.i==null))bsel(id);else if(bv.dec){const c=G3.cell(e.clientX,e.clientY);if(c)dmove(...c)}}else if(id&&id[0]!='@'&&id!=bv.sel&&!!BD.find(x=>x[0]==id)?.[7]==(bv.land==2)&&!(bv.land==2&&!land('sea')))bsel(id)}};
   g.addEventListener('wheel',e=>{e.preventDefault();G3.zoom(Math.exp(-Math.max(-80,Math.min(80,e.deltaY))*.002))},{passive:false})}
 $('shz').onclick=e=>{const b=e.target.closest('[data-z]');if(b)G3.zoom(+b.dataset.z)};
 addEventListener('keydown',e=>{if(!vw||D.open||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code=='Escape'){$('shx').click();return}const n=/^(Digit|Numpad)([1-6])$/.exec(e.code);if(n){if(!e.repeat)act(ACT[n[2]-1][0]);return}const t={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.06],ArrowDown:[0,.06]}[e.code];if(t){e.preventDefault();G3.turn(...t)}});
