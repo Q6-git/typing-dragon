@@ -226,7 +226,7 @@ button.go{background:linear-gradient(#ffe08a,#ff9a1f 55%,#e85a10);color:#2a0d02;
 dialog textarea{width:100%;height:74px;background:#0b080c;color:#cbb9bf;border:1px solid #7a5058;border-radius:6px;padding:8px;font:12px monospace;word-break:break-all;box-sizing:border-box}
 .lb u,.op u,#word .c{position:relative}.lb u,.op u{text-decoration:none}.jm{position:absolute;left:50%;top:100%;transform:translateX(-50%);display:flex;gap:3px;padding:2px 4px;border-radius:5px;background:#0b080cf2;border:1px solid #ffb938;z-index:4;line-height:1.1;font-size:20px;white-space:nowrap}.jm i{font-style:normal;padding:1px 4px;border-radius:3px;color:#fff}.jm .x{color:#6fe3a4;opacity:.75}.jm .n{background:var(--sun);color:#2a0d02}
 #word .jm{top:calc(100% + 6px);font-size:24px}#word+*{margin-top:44px}#opts{padding-bottom:26px}
-.set{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0}.set b{font:24px "Do Hyeon",sans-serif;color:#ffd84a}.set span{color:var(--soft);font-size:15px;flex:1 1 220px}#shop .set button{display:block;padding:6px 16px;min-height:44px}#shop .gd{border-color:#d79b12;background:linear-gradient(160deg,#4a3410,#1a131b)}#shop .lk{filter:saturate(.35)}
+.set{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0}.set b{font:24px "Do Hyeon",sans-serif;color:#ffd84a}.set span{color:var(--soft);font-size:15px;flex:1 1 220px}#shop .set button{display:block;padding:6px 16px;min-height:44px}#shop .gd{border-color:#d79b12;background:linear-gradient(160deg,#4a3410,#1a131b)}#shop .bz{border-color:#8a6cff;background:linear-gradient(160deg,#2a2460,#14121f)}.set.bs b{color:#b9a4ff}#shop .lk{filter:saturate(.35)}
 #rename,.who b,dialog h2,.op{overflow-wrap:anywhere}#opts .op{max-width:100%}
 .sht #br{display:none!important}.tb{display:block;width:74px;height:6px;margin:3px auto 0;background:#0b080c;border:1px solid #ffffff55;border-radius:4px;overflow:hidden}.tb b{display:block;height:100%;background:#4fe0ff}
 .exr{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px;text-align:left}.exr li{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-radius:6px;background:#0b080c99;border-left:4px solid #4fd08a}.exr .x{border-color:#ff7a4a}.exr b{color:#7de8ae;font-weight:700}.exr .x b{color:#ffab84}
@@ -339,17 +339,20 @@ const ST=[
 
 /* ---------- 용 그림 ---------- */
 const HUE={red:['#ef5a3c','#c43c26','#ffe0a3'],green:['#4fb858','#2f8a43','#f3f3b0'],violet:['#9466dc','#6c42b3','#ffd3ec'],gold:['#ffc42e','#d48c10','#fff3c4'],storm:['#2a3c8c','#141d4a','#ffd23a']};
-const ITEM=[['gclaw','황금 발톱',60],['gtail','황금 꼬리',110],['garmor','황금 갑옷',180],['gold','황금 비늘',260],['gcrown','황금 왕관',0,'진급 시험에 한 번 합격하면 받아요'],['gwing','황금 날개',0,'대장전에서 별 2개(정확도 90%)를 받으면 얻어요'],['gneck','황금 목걸이',0,'E'],['gflag','황금 깃발',0,'E'],['gorb','황금 여의주',0,'E'],['xsword','황금 검',0,'E'],['xshield','황금 방패',0,'E'],['xcape','황금 망토',0,'E'],['green','에메랄드 비늘',70],['violet','보랏빛 비늘',120],['storm','번개 비늘',0,'2생으로 환생하면 받아요']];
+const ITEM=[['gclaw','황금 발톱',60],['gtail','황금 꼬리',110],['garmor','황금 갑옷',180],['gold','황금 비늘',260],['gcrown','황금 왕관',0,'진급 시험에 한 번 합격하면 받아요'],['gwing','황금 날개',0,'대장전에서 별 2개(정확도 90%)를 받으면 얻어요'],['gneck','황금 목걸이',0,'E'],['gflag','황금 깃발',0,'E'],['gorb','황금 여의주',0,'E'],['xsword','황금 검',0,'E'],['xshield','황금 방패',0,'E'],['xcape','황금 망토',0,'E'],['green','에메랄드 비늘',70],['violet','보랏빛 비늘',120],['storm','번개 비늘',0,'2생으로 환생하면 받아요'],['lclaw','번개 발톱',300],['ltail','번개 꼬리',450],['lcrown','번개 왕관',600],['larmor','번개 갑옷',700],['lwing','번개 날개',900],['lring','천둥 고리',1050]];
 const EGG=['xsword','gneck','xshield','gflag','xcape','gorb'],EGGT='대장의 황금 알에서 나와요',itemImg=(id,cls='',on=[id])=>id[0]=='x'?(window.G3?G3.heroImg(S.rk,cls,0,on):badge(S.rk,80)):dragon(Math.max(1,evo(level(S.xp).l)),on,cls);
 // 우리 기지: [id, 이름, 설명, 필요한 계급, 기본값, 해 보기, 말]
 const BD=[['barrack','막사','병사들이 자는 곳. 키울수록 병사가 한 명씩 늘어요.',0,20,'기상 나팔','기상! 모두 일어나라!'],['yard','연병장','병사들이 줄 맞춰 훈련하는 넓은 마당이에요.',0,25,'단체 경례','부대, 차렷! 충성!'],['nest','용 둥지','용이 쉬는 곳. 여기서 먹이를 주고 쓰다듬어요.',1,30,'',''],['cook','취사장','맛있는 밥을 짓는 곳. 키우면 새 먹이가 나와요.',2,40,'밥 짓기','오늘 점심은 불고기!'],['train','훈련소','표적 맞히기와 장애물 넘기를 연습해요.',3,60,'사격 연습','명중! 명중!'],['gas','화생방 훈련장','연기 속에서 방독면 쓰는 법을 배워요.',4,75,'화생방 훈련','콜록콜록! 방독면 착용!'],['tower','망루','멀리서 오는 먹구름 부대를 살펴요.',6,90,'신호탄 쏘기','이상 무! 신호탄 발사!'],['hq','사령부','작전을 짜는 부대의 중심이에요.',9,120,'승리 축포','우리 부대 만세!']],BMUL=[1,1.6,2.4,3.4,4.6];
 const blv=id=>S.bs[id]||0,bcost=id=>Math.round(BD.find(b=>b[0]==id)[4]*BMUL[blv(id)]/5)*5,bsum=()=>BD.reduce((n,b)=>n+blv(b[0]),0),BN=[[0,'빈 땅'],[1,'작은 야영지'],[6,'전초 기지'],[14,'주둔지'],[24,'요새'],[34,'하늘 요새'],[40,'전설의 하늘 사령부']],bname=()=>BN.findLast(x=>bsum()>=x[0])[1];
 const FOOD=[['meat','고기',10,0,5,1],['fish','물고기',20,1,8,2],['apple','황금 사과',30,3,12,3]],AF=[[0,'서먹한 사이'],[5,'친구'],[15,'단짝'],[40,'가족'],[90,'영혼의 짝']],afi=()=>AF.findLastIndex(x=>S.aff>=x[0]);
 const GOLD=['gclaw','gtail','garmor','gold','gcrown','gwing'],OLD={scarf:30,glass:50,hat:90,bow:150,crown:220},allG=()=>GOLD.every(x=>S.on.includes(x));
+// 2생 번개 세트. 같은 자리의 황금 부위와는 하나만 입는다
+const BOLT=['lclaw','ltail','lcrown','larmor','lwing','lring'],allL=()=>BOLT.every(x=>S.on.includes(x)),PAIR=x=>/^[gl](claw|tail|crown|armor|wing)$/.test(x)?(x[0]=='g'?'l':'g')+x.slice(1):'';
+function wear(ids){const hue=ids.some(x=>HUE[x]),out=new Set(ids.flatMap(x=>[x,PAIR(x)]));S.on=S.on.filter(x=>!out.has(x)&&!(hue&&HUE[x])).concat(ids)}
 // 예전 물건은 코인으로 돌려주고, 실력으로 얻는 황금 부위를 챙겨 준다
 function gift(){const g=[];let back=0;S.own=S.own.filter(x=>OLD[x]?(back+=OLD[x],false):true);S.on=S.on.filter(x=>!OLD[x]);S.coins+=back;if(back)g.push(`예전 꾸미기 물건을 ${back}코인으로 돌려받았어요`);
-  if(S.rk>0&&!S.own.includes('gcrown')){S.own.push('gcrown');S.on.push('gcrown');g.push('황금 왕관을 얻었어요!')}
-  if(Object.values(S.best).some(b=>b.s>1)&&!S.own.includes('gwing')){S.own.push('gwing');S.on.push('gwing');g.push('황금 날개를 얻었어요!')}return g}
+  if(S.rk>0&&!S.own.includes('gcrown')){S.own.push('gcrown');if(!S.on.includes('lcrown'))S.on.push('gcrown');g.push('황금 왕관을 얻었어요!')}
+  if(Object.values(S.best).some(b=>b.s>1)&&!S.own.includes('gwing')){S.own.push('gwing');if(!S.on.includes('lwing'))S.on.push('gwing');g.push('황금 날개를 얻었어요!')}return g}
 const EVO=[[1,'용의 알'],[2,'새끼 용'],[5,'어린 용'],[9,'젊은 용'],[14,'어른 용'],[20,'고대 용']],BIG=['두근두근, 곧 태어나요','강아지만 해요','큰 개만 해요','말만 해요. 이제 탈 수 있어요','코끼리만 해요','집채만 해요'];
 const evo=l=>EVO.findLastIndex(e=>l>=e[0]);
 function dragon(e,on,cls=''){
@@ -419,7 +422,7 @@ const blind=()=>S.lf==2,gain=n=>Math.round(n*LIFE[S.lf-1][4]),mrk=()=>Math.max(S
 // 별 3개, 별 2개 기준. 2생은 자판이 사라져 가므로 낮다
 const s3=i=>blind()?i<4?92:i<8?90:88:96,s2=i=>blind()?s3(i)-6:90;
 const silver=i=>!blind()&&!!md(i).s||S.past.some(p=>p.s?.includes(i)),golden=i=>!!md(i).g||blind()&&!!md(i).s||S.past.some(p=>p.g?.includes(i)),skin=on=>on.find(x=>HUE[x]&&x!='red')||'';
-const BRN=()=>skin(S.on)=='storm'?'번개 브레스':allG()?'황금 브레스':'불꽃 브레스';
+const BRN=()=>allL()?'천둥 브레스':skin(S.on)=='storm'?'번개 브레스':allG()?'황금 브레스':'불꽃 브레스';
 const metre=c=>c<100?c+'cm':(c/100).toFixed(2)+'m',grew=(a,b)=>tall(b)>tall(a)?`<p class="grew">용이 자랐어요! ${metre(tall(a))} → ${metre(tall(b))}</p>`:'';
 const look=()=>{if(!window.G3)return;const v=level(S.xp),e=evo(v.l),a=EVO[e][0],b=(EVO[e+1]||[a+12])[0];G3.rk=S.rk;G3.sk=skin(S.on);G3.gear=S.on.filter(x=>x[0]=='x');G3.gr=Math.min(1,(v.l-a+v.xp/v.need)/(b-a))};
 const today=()=>{const d=new Date;return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -450,7 +453,8 @@ const nm=()=>S.name||'이름 없는 용';
 const allDone=()=>ST.every((_,i)=>S.best[i]?.s>0);
 function nextIsle(){const n=ST.findIndex((_,i)=>!(S.best[i]?.s>0));if(n>=0)return n;const e=ST.findIndex((_,i)=>!S.eg[i]);if(e>=0)return e;const m=Math.min(...ST.map((_,i)=>S.best[i].s));if(m<3)return ST.findIndex((_,i)=>S.best[i].s==m);const g=ST.findIndex((_,i)=>canGold(i));if(g>=0)return g;const w=ST.map((_,i)=>i).filter(i=>!md(i).s&&md(i).c<3).sort((a,b)=>md(b).n-md(a).n||a-b)[0];if(w!=null)return w;const l=i=>S.log.findLastIndex(x=>x.i==i);return ST.map((_,i)=>i).sort((a,b)=>l(a)-l(b))[0]}
 // 할 일 후보를 중요한 순서로 고른다: [이름, 설명, 하기]
-function plan(cur){const G=[],T=TOD(),d=due().length,o=S.best[cur],isle=quest(cur)<3?[`${ST[cur].n}: ${QN[quest(cur)]} 임무`,`임무 ${quest(cur)+1}/3`]:!S.eg[cur]?[`${ST[cur].n} 대장전`,'대장을 이기면 황금 알을 얻어요']:o.s<3?[`${ST[cur].n} 별 ${o.s+1}개 도전`,`정확도 ${o.s==1?90:96}%를 넘으면 돼요 (지금 ${o.a}%)`]:canGold(cur)?[`${ST[cur].n} 금 휘장 도전`,'자판을 가리고 별 3개! 공적 200점']:!md(cur).s?[`${ST[cur].n} ${MN()} 모으기`,`별 3개 ${md(cur).n}/${MD}번. 다 모으면 공적 ${gain(100)}점`]:[`${ST[cur].n} 다시 모험`,'오랜만에 친구들을 만나러 가요'];
+const boltHead=()=>{const n=BOLT.filter(x=>S.own.includes(x)).length;return`<div class="set bs"><b>번개 세트 ${n}/6</b><span>${allL()?'번개 세트 완성! 천둥 브레스를 뿜고 몸에서 번개가 튀어요.':S.lf<2?'2생으로 환생하면 코인으로 살 수 있어요.':n==6?'모두 모았어요! 다 입히면 천둥 브레스를 뿜어요.':'여섯 개를 모두 모아 입히면 천둥 브레스를 뿜어요.'}</span>${n>1?`<button data-all="2">${BOLT.every(x=>!S.own.includes(x)||S.on.includes(x))?'모두 벗기':'모두 입기'}</button>`:''}</div>`};
+function plan(cur){const G=[],T=TOD(),d=due().length,o=S.best[cur],isle=quest(cur)<3?[`${ST[cur].n}: ${QN[quest(cur)]} 임무`,`임무 ${quest(cur)+1}/3`]:!S.eg[cur]?[`${ST[cur].n} 대장전`,'대장을 이기면 황금 알을 얻어요']:o.s<3?[`${ST[cur].n} 별 ${o.s+1}개 도전`,`정확도 ${o.s==1?s2(cur):s3(cur)}%를 넘으면 돼요 (지금 ${o.a}%)`]:canGold(cur)?[`${ST[cur].n} 금 휘장 도전`,'자판을 가리고 별 3개! 공적 200점']:!md(cur).s?[`${ST[cur].n} ${MN()} 모으기`,`별 3개 ${md(cur).n}/${MD}번. 다 모으면 공적 ${gain(100)}점`]:[`${ST[cur].n} 다시 모험`,'오랜만에 친구들을 만나러 가요'];
   const go1=[...isle,()=>quest(cur)<3?go(cur):S.eg[cur]&&canGold(cur)&&o.s>2?goldTry(cur):battle(cur,3)];
   if(S.egp.length)G.push(['황금 알 깨기','어떤 보물이 들어 있을까요?',crack]);
   if(ready())G.push([`${RK[S.rk+1]} 진급 시험`,'공적을 다 모았어요. 시험을 볼 수 있어요!',()=>exam()]);
@@ -460,6 +464,7 @@ function plan(cur){const G=[],T=TOD(),d=due().length,o=S.best[cur],isle=quest(cu
   if(d>4&&!T.rev)G.push(['복습 던전',`다시 볼 낱말이 ${d}개 있어요`,()=>battle(-2)]);
   if(quest(cur)>2)G.push(go1);
   const b=window.G3&&window.BASE&&BD.filter(x=>mrk()>=x[3]&&blv(x[0])<5&&S.coins>=bcost(x[0])).sort((x,y)=>blv(x[0])-blv(y[0]))[0];if(b)G.push([`${b[1]} ${blv(b[0])?'키우기':'짓기'}`,`${bcost(b[0])}코인이면 돼요 (지금 ${S.coins})`,()=>{openBase();bsel(b[0])}]);
+  {const l=window.G3&&S.lf>1&&ITEM.find(x=>BOLT.includes(x[0])&&!S.own.includes(x[0]));if(l&&S.coins>=l[2])G.push([`${l[1]} 사기`,`${l[2]}코인이면 돼요 (지금 ${S.coins})`,()=>{setTab('me');$('shop').querySelector(`[data-id="${l[0]}"]`).scrollIntoView({block:'center'})}])}
   const r=ST.map((_,i)=>i).filter(canRace).sort((x,y)=>(S.rc[x]||0)-(S.rc[y]||0)||y-x)[0];if(r!=null)G.push([`${ST[r].n} 속도 경주`,`${aim(r)}타를 넘으면 새 기록이에요`,()=>start(r,1)]);
   if(train().length)G.push(['글자 훈련',`느리거나 자주 틀리는 글자: ${train().join(' ')}`,()=>battle(-1)]);
   if(!ready()&&S.rk<19)G.push([`${RK[S.rk+1]} 진급 준비`,`공적 ${mneed()-S.mr}점이 더 필요해요`,go1[2]]);return G}
@@ -517,7 +522,7 @@ function home(){
   oldHist();badges();drawBadges();setTab(tab);$('rtab').hidden=$('fbk').hidden=!NET();if(NET())setTimeout(sync,1500);if(tab=='rank')drawRank();$('tdot').hidden=!ready();
   {const n=S.bk?dayNo()-S.bk:-1,w=S.xp>0&&(S.bk?n>=7:S.days.length>1);$('bkn').hidden=!w;$('bkn').innerHTML=`<span>${S.bk?`기록을 보관한 지 ${n}일 됐어요.`:'아직 기록을 보관한 적이 없어요.'} 어른과 함께 보관해 두면 컴퓨터가 고장 나도 이어서 할 수 있어요.</span><button>지금 보관하기</button>`;$('bkn').lastChild.onclick=moveS;$('bkd').textContent=S.bk?`마지막 보관: ${n?n+'일 전':'오늘'}`:'아직 보관한 적이 없어요.'}
   look();$('egg').hidden=!S.egp.length;$('egg').textContent=`황금 알 ${S.egp.length>1?S.egp.length+'개 ':''}깨기`;$('egg').onclick=crack;
-  spread();{const g=gift();if(g.length){$('shopmsg').textContent=g.join(' · ');save()}if(window.G3)G3.gold=allG()?1:0}$('whob').textContent=PF.length>1?PF.find(p=>p.id==pid).n+' · 바꾸기':'사람 추가';
+  spread();{const g=gift();if(g.length){$('shopmsg').textContent=g.join(' · ');save()}if(window.G3){G3.gold=allG()?1:0;G3.thun=allL()?1:0}}$('whob').textContent=PF.length>1?PF.find(p=>p.id==pid).n+' · 바꾸기':'사람 추가';
   army();$('rename').textContent=nm();$('lv').textContent=(S.lf>1?S.lf+'생 · ':'')+'레벨 '+v.l;lives();
   $('xpb').style.width=v.xp/v.need*100+'%';
   $('cm').textContent=`키 ${metre(tall(S.xp))} · ${BIG[e]}`;
@@ -538,7 +543,8 @@ function home(){
   $('todayt').textContent=T.got?'오늘 모험을 모두 마쳤어요. 보물 상자 +40 코인!':'세 가지를 모두 하면 보물 상자에서 40코인이 나와요.';
   $('today').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.t=='rev'?battle(-2):b.dataset.t=='fly'?go(cur):start(ri,1)};
   const wk=weakKeys(),sl=slowKeys(),tr=train();$('weak').hidden=!tr.length;$('weak').textContent='글자 훈련: '+tr.join(' ');
-  {const n=GOLD.filter(x=>S.own.includes(x)).length;$('shop').innerHTML=`<div class="set"><b>황금 세트 ${n}/6</b><span>${allG()?'황금 용 완성! 황금 브레스를 뿜고 금가루가 날려요.':n==6?'모두 모았어요! 다 입히면 황금 브레스를 뿜어요.':'여섯 개를 모두 모아 입히면 황금 브레스를 뿜어요.'}</span>${n>1?`<button data-all="1">${GOLD.every(x=>!S.own.includes(x)||S.on.includes(x))?'모두 벗기':'모두 입기'}</button>`:''}</div>`}$('shop').innerHTML+=ITEM.map(([id,n,c,how])=>{const own=S.own.includes(id),on=S.on.includes(id);return`${id=='green'?'<div class="set"><b>비늘 색</b></div>':id=='gneck'?`<div class="set"><b>황금 알 보물 ${EGG.filter(x=>S.own.includes(x)).length}/6</b><span>섬마다 대장을 구출하면 황금 알을 하나씩 얻어요. 글자를 쳐서 깨면 보물이 나와요.</span></div>`:''}<button data-id="${id}" class="${on?'on':''} ${GOLD.includes(id)||EGG.includes(id)?'gd':''} ${how&&!own?'lk':''}">${itemImg(id)}<span>${n}</span><small>${on?'입는 중':own?'가지고 있음':how=='E'?'황금 알에서 나와요':how||`<i class="coin"></i>${c}`}</small></button>`}).join('');
+  {const n=GOLD.filter(x=>S.own.includes(x)).length;$('shop').innerHTML=`<div class="set"><b>황금 세트 ${n}/6</b><span>${allG()?'황금 용 완성! 황금 브레스를 뿜고 금가루가 날려요.':n==6?'모두 모았어요! 다 입히면 황금 브레스를 뿜어요.':'여섯 개를 모두 모아 입히면 황금 브레스를 뿜어요.'}</span>${n>1?`<button data-all="1">${GOLD.every(x=>!S.own.includes(x)||S.on.includes(x))?'모두 벗기':'모두 입기'}</button>`:''}</div>`}$('shop').innerHTML+=ITEM.filter(x=>window.G3||!BOLT.includes(x[0])).map(([id,n,c,how])=>{const own=S.own.includes(id),on=S.on.includes(id),L=BOLT.includes(id);if(L&&S.lf<2)how='2생부터 살 수 있어요';return`${id=='lclaw'?boltHead():id=='green'?'<div class="set"><b>비늘 색</b></div>':id=='gneck'?`<div class="set"><b>황금 알 보물 ${EGG.filter(x=>S.own.includes(x)).length}/6</b><span>섬마다 대장을 구출하면 황금 알을 하나씩 얻어요. 글자를 쳐서 깨면 보물이 나와요.</span></div>`:''}<button data-id="${id}" class="${on?'on':''} ${L?'bz':GOLD.includes(id)||EGG.includes(id)?'gd':''} ${how&&!own?'lk':''}">${itemImg(id)}<span>${n}</span><small>${on?'입는 중':own?'가지고 있음':how=='E'?'황금 알에서 나와요':how||`<i class="coin"></i>${c}`}</small></button>`}).join('');
+  if(S.lf>1)$('shop').prepend(...$('shop').querySelectorAll('.bs,.bz')); // 2생에서는 지금 모을 세트가 먼저 보인다
   const lg=S.log.slice(-6),days={};S.log.forEach(x=>{if(x.a>=90&&x.i>=2)days[x.d]=Math.max(days[x.d]||0,x.t)});
   const dl=Object.entries(days).slice(-7),mx=Math.max(1,...dl.map(x=>x[1]));
   const hr=(a,w,c)=>`<div class="h"><span>${a}</span><div class="bar"><i style="width:${w}%"></i></div><span>${c}</span></div>`;
@@ -548,10 +554,11 @@ function home(){
 $('map').onclick=e=>{const gt=e.target.closest('[data-g]');if(gt){goldTry(+gt.dataset.g);return}const b=e.target.closest('button');if(b)b.dataset.r?start(+b.dataset.r,1):b.dataset.p?start(+b.dataset.p):go(+b.dataset.i)};
 $('exm').onclick=exam;
 $('weak').onclick=()=>battle(-1);
-$('shop').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all){const g=GOLD.filter(x=>S.own.includes(x)),off=g.every(x=>S.on.includes(x));S.on=S.on.filter(x=>!GOLD.includes(x)&&(off||!HUE[x]||!g.includes('gold'))).concat(off?[]:g);if(allG())tune();save();home();return}const it=ITEM.find(x=>x[0]==b.dataset.id),id=it[0];
-  if(!S.own.includes(id)){if(it[3]){$('shopmsg').textContent=`${it[1]}: ${it[3]=='E'?EGGT:it[3]}.`;beep(200);return}if(S.coins<it[2]){$('shopmsg').textContent=`${it[1]}까지 ${it[2]-S.coins}코인 남았어요.`;beep(200);return}S.coins-=it[2];S.own.push(id);$('shopmsg').textContent=jo(it[1],'을','를')+' 얻었어요!';tune()}
+$('shop').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all){const A=b.dataset.all>1?BOLT:GOLD,g=A.filter(x=>S.own.includes(x));if(g.every(x=>S.on.includes(x)))S.on=S.on.filter(x=>!A.includes(x));else wear(g);if(A==BOLT?allL():allG())tune();save();home();return}const it=ITEM.find(x=>x[0]==b.dataset.id),id=it[0];
+  if(!S.own.includes(id)){if(BOLT.includes(id)&&S.lf<2){$('shopmsg').textContent='번개 세트는 2생으로 환생하면 살 수 있어요.';beep(200);return}if(it[3]){$('shopmsg').textContent=`${it[1]}: ${it[3]=='E'?EGGT:it[3]}.`;beep(200);return}if(S.coins<it[2]){$('shopmsg').textContent=`${it[1]}까지 ${it[2]-S.coins}코인 남았어요.`;beep(200);return}S.coins-=it[2];S.own.push(id);$('shopmsg').textContent=jo(it[1],'을','를')+' 얻었어요!';tune()}
+  else $('shopmsg').textContent=it[1]+(S.on.includes(id)?' 벗었어요.':' 입었어요.');
   if(S.on.includes(id))S.on=S.on.filter(x=>x!=id);
-  else{const grp=HUE[id]?Object.keys(HUE):[];S.on=S.on.filter(x=>!grp.includes(x)).concat(id)}
+  else{wear([id]);if(BOLT.includes(id)&&allL())$('shopmsg').textContent='번개 세트 완성! 이제 천둥 브레스를 뿜어요!'}
   save();home()};
 // 소리: 첫 화면과 타자 화면에서 켜고 끈다. 치는 중에 켜면 음악도 이어진다
 function sndB(){const on=S.sound;$('snd').textContent='소리 '+(on?'켜짐':'꺼짐');$('sndp').innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-5px"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="${on?'M16 8.500a5 5 0 010 7M18.500 5.500a9 9 0 010 13':'M16.500 9l5 6M21.500 9l-5 6'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 소리 ${on?'켜짐':'꺼짐'}`;for(const i of['snd','sndp'])$(i).setAttribute('aria-pressed',!!on)}
@@ -1149,7 +1156,7 @@ $('kbt').onclick=()=>{S.kb=!S.kb;$('kbt').blur();save();keys();redraw()};
 
 /* ---------- 우리 기지: 코인으로 건물을 짓고 용을 돌본다. 전투에는 영향을 주지 않는다 ---------- */
 let bv=null;const josa=(w,a,b)=>jo(w,a,b);
-function openBase(){look();const e=evo(level(S.xp).l);bv={sel:null};$('home').hidden=true;$('base').hidden=false;G3.gold=allG()?1:0;$('bsl').innerHTML=BD.map(b=>`<button data-b="${b[0]}"></button>`).join('');G3.labs=[...$('bsl').children].map(el=>({el,id:el.dataset.b}));
+function openBase(){look();const e=evo(level(S.xp).l);bv={sel:null};$('home').hidden=true;$('base').hidden=false;G3.gold=allG()?1:0;G3.thun=allL()?1:0;$('bsl').innerHTML=BD.map(b=>`<button data-b="${b[0]}"></button>`).join('');G3.labs=[...$('bsl').children].map(el=>({el,id:el.dataset.b}));
   G3.base($('bsg'),e,S.on,S.rk,S.on.filter(x=>x[0]=='x'),G3.gr||0,S.bs,Object.fromEntries(BD.map(b=>[b[0],mrk()<b[3]])));$('bsm').textContent=bsum()?'건물을 눌러 보세요. 끌면 돌아가요.':'첫 건물을 지어 볼까요? 막사를 눌러 보세요.';bui();$('bsx').focus({preventScroll:true})}
 function bui(){const id=bv.sel,f=document.activeElement?.closest?.('#bsp,#bsd,#bsl'),fi=f?[...f.querySelectorAll('button')].indexOf(document.activeElement):-1;
   $('bst').textContent=`${bname()} · ${bsum()}/40`;$('bsc').textContent=S.coins;
@@ -1180,7 +1187,7 @@ let vw=null;const ACT=[['fire','불뿜기'],['fly','날기'],['ride','올라타�
 function gallery(d,r){const e=evo(level(S.xp).l);vw={e,lf:S.lf,d:d??e,r:r??S.rk,on:true,fly:0,ride:0};look();$('home').hidden=true;$('show').hidden=false;put();$('shm').textContent='끌어서 돌리고, 휠이나 + − 로 크게 볼 수 있어요.';$('acts').firstChild.focus({preventScroll:true});for(const id of['shd','shr']){const b=$(id).querySelector('.on'),p=$(id);p.scrollLeft=b.offsetLeft-p.offsetLeft-p.clientWidth/2+b.clientWidth/2}}
 // 전시관에서 고른 생의 꾸미기. 벗어도 환생 용의 비늘은 남는다
 const von=()=>{const o=vw.lf==S.lf?S.on:S.past[vw.lf-1]?.on||[];return vw.on?o:o.filter(x=>x=='storm')};
-function put(){const v=vw,O=von(),k=Math.min(11,Math.max(0,ST.findIndex((_,i)=>!(S.best[i]?.s>0))));G3.gold=GOLD.every(x=>O.includes(x))?1:0;G3.sk=skin(O);G3.show($('stg'),k,v.d,O,v.r,v.on?S.on.filter(x=>x[0]=='x'):[],v.lf<S.lf||v.d<v.e?1:G3.gr||0);if(v.d<3)v.ride=0;if(!v.d)v.fly=0;ui()}
+function put(){const v=vw,O=von(),k=Math.min(11,Math.max(0,ST.findIndex((_,i)=>!(S.best[i]?.s>0))));G3.gold=GOLD.every(x=>O.includes(x))?1:0;G3.thun=BOLT.every(x=>O.includes(x))?1:0;G3.sk=skin(O);G3.show($('stg'),k,v.d,O,v.r,v.on?S.on.filter(x=>x[0]=='x'):[],v.lf<S.lf||v.d<v.e?1:G3.gr||0);if(v.d<3)v.ride=0;if(!v.d)v.fly=0;ui()}
 function ui(){const v=vw;$('shn').firstChild.textContent=EVO[v.d][1];$('shn').lastChild.textContent=`${BIG[v.d]} · ${RK[v.r]}${v.r==S.rk&&S.pn?' '+S.pn:''}`;$('shw').textContent=v.on?'꾸미기 벗기':'꾸미기 입기';$('shw').style.visibility=S.on.length?'':'hidden';$('shl').hidden=S.lf<2;$('shl').innerHTML=LIFE.slice(0,S.lf).map((x,i)=>`<button data-l="${i+1}" class="${v.lf==i+1?'on':''}">${i+1}생 ${x[0]}</button>`).join('');
   const f=document.activeElement?.closest?.('#acts,#shd,#shr'),fi=f?[...f.querySelectorAll('button')].indexOf(document.activeElement):-1;
   $('acts').innerHTML=ACT.map(([a,n],i)=>`<button data-a="${a}" class="${v[a]?'on':''} ${na(a)?'na':''}">${i+1}. ${a=='fly'&&v.fly?'내려오기':a=='ride'&&v.ride?'내리기':n}</button>`).join('');
@@ -1188,7 +1195,7 @@ function ui(){const v=vw;$('shn').firstChild.textContent=EVO[v.d][1];$('shn').la
   $('shr').innerHTML=RK.map((x,i)=>`<button data-r="${i}" class="${i==v.r?'on':''} ${i>mrk()?'na':''}">${G3.heroImg(i,'',i>mrk(),i==S.rk&&v.on?S.on.filter(y=>y[0]=='x'):[])}${x}</button>`).join('');if(fi>=0)f.querySelectorAll('button')[fi]?.focus({preventScroll:true})}
 const na=a=>a=='ride'?vw.d<3:!vw.d&&(a=='fire'||a=='fly');
 function act(a){const m=$('shm');if(na(a)){m.textContent=vw.d?'아직 작아서 못 타요. 젊은 용부터 탈 수 있어요.':'아직 알이에요. 새끼 용을 골라 보세요.';beep(200);return}
-  const s=G3.act(a);vw.fly=s.fly;vw.ride=s.ride;m.textContent={fire:G3.sk=='storm'?'번개 브레스!':G3.gold?'황금 브레스!':'불꽃 브레스!',fly:s.fly?(s.ride?'주인공을 태우고 하늘로!':'날아올라라!'):'착륙!',ride:s.ride?(s.fly?'':'날기도 눌러 보세요.'):'수고했다!',sal:'충성!',atk:'돌격 앞으로!',flip:'빙글!'}[a];
+  const s=G3.act(a);vw.fly=s.fly;vw.ride=s.ride;m.textContent={fire:G3.thun?'천둥 브레스!':G3.sk=='storm'?'번개 브레스!':G3.gold?'황금 브레스!':'불꽃 브레스!',fly:s.fly?(s.ride?'주인공을 태우고 하늘로!':'날아올라라!'):'착륙!',ride:s.ride?(s.fly?'':'날기도 눌러 보세요.'):'수고했다!',sal:'충성!',atk:'돌격 앞으로!',flip:'빙글!'}[a];
   if(a=='fire')beep(80,.7,0,'sawtooth',.12);else if(a=='sal')[523,659,784].forEach((f,i)=>beep(f,.14,i*.1));else beep(a=='flip'?700:480,.12);ui()}
 $('shb').onclick=()=>gallery();$('shl').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=+b.dataset.l;vw.lf=l;vw.e=l==S.lf?evo(level(S.xp).l):S.past[l-1].e;vw.d=vw.e;put();$('shm').textContent=l==S.lf?'지금 키우는 용이에요.':`${l}생에서 키운 ${S.past[l-1].name||'용'}!`;beep(620,.12)};$('shx').onclick=()=>{vw=null;home();$('shb').focus({preventScroll:true})};$('shw').onclick=()=>{vw.on=!vw.on;put()};
 $('acts').onclick=e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)};
