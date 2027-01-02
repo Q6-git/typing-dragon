@@ -425,7 +425,7 @@ const LIFE=[['붉은용','한글 낱말','자판 보면서','',1],['번개용','
 const blind=()=>S.lf==2,gain=n=>Math.round(n*LIFE[S.lf-1][4]),mrk=()=>Math.max(S.rk,...S.past.map(p=>p.rk||0)),meds=()=>ST.filter((_,i)=>md(i).s).length,canRe=()=>S.lf<LMAX&&S.rk>=rrk()&&meds()>=RMD,MK=()=>blind()?'g':'s',MN=()=>blind()?'금 휘장':'은 휘장';
 // 별 3개, 별 2개 기준. 2생은 자판이 사라져 가므로 낮다
 const s3=i=>blind()?i<4?92:i<8?90:88:96,s2=i=>blind()?s3(i)-6:90;
-const silver=i=>!blind()&&!!md(i).s||S.past.some(p=>p.s?.includes(i)),golden=i=>!!md(i).g||blind()&&!!md(i).s||S.past.some(p=>p.g?.includes(i)),skin=on=>on.find(x=>HUE[x]&&x!='red')||'';
+const silver=i=>!blind()&&!!md(i).s||golden(i)||S.past.some(p=>p.s?.includes(i)),golden=i=>!!md(i).g||blind()&&!!md(i).s||S.past.some(p=>p.g?.includes(i)),skin=on=>on.find(x=>HUE[x]&&x!='red')||'';
 const BRN=()=>allL()?'천둥 브레스':skin(S.on)=='storm'?'번개 브레스':allG()?'황금 브레스':'불꽃 브레스';
 const metre=c=>c<100?c+'cm':(c/100).toFixed(2)+'m',grew=(a,b)=>tall(b)>tall(a)?`<p class="grew">용이 자랐어요! ${metre(tall(a))} → ${metre(tall(b))}</p>`:'';
 const look=()=>{if(!window.G3)return;const v=level(S.xp),e=evo(v.l),a=EVO[e][0],b=(EVO[e+1]||[a+12])[0];G3.rk=S.rk;G3.sk=skin(S.on);G3.gear=S.on.filter(x=>x[0]=='x');G3.gr=Math.min(1,(v.l-a+v.xp/v.need)/(b-a))};
